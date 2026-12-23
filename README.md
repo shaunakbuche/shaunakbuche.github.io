@@ -1,2 +1,16 @@
 # shaunakbuche.github.io
-My personal site
+
+My personal site: https://shaunakbuche.github.io
+
+It is one HTML file with nothing to install. The hill is Rajgad and Torna, two forts on one ridge in Maharashtra, drawn in WebGL from real elevation data.
+
+## What's in here
+
+- `index.html` is the whole site, with fonts and terrain inside it.
+- `src/template.html` is the page before the fonts and terrain are packed in.
+- `src/dem.py` downloads the elevation tiles and `src/build.py` packs everything into `index.html`.
+
+## Credits
+
+- Terrain data courtesy of the U.S. Geological Survey, via Mapzen terrain tiles.
+- Type is Anek Latin and Anek Devanagari by Ek Type, under the SIL Open Font License 1.1.
