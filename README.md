@@ -2,11 +2,12 @@
 
 My personal site: https://shaunakbuche.github.io
 
-It is one HTML file with nothing to install. The hill is Rajgad and Torna, two forts on one ridge in Maharashtra, drawn in WebGL from real elevation data.
+It is one HTML page with nothing to install. The hill is Rajgad and Torna, two forts on one ridge in Maharashtra, drawn in WebGL from real elevation data. Each of my six projects sits on a high point of the ridge.
 
 ## What's in here
 
-- `index.html` is the whole site, with fonts and terrain inside it.
+- `index.html` is the page, with fonts and terrain inside it.
+- `img/` holds the project pictures.
 - `src/template.html` is the page before the fonts and terrain are packed in.
 - `src/dem.py` downloads the elevation tiles and `src/build.py` packs everything into `index.html`.
 
