@@ -1,4 +1,5 @@
-import sys,io,base64,zlib,os,json,numpy as np
+import sys,io,base64,zlib,os,json,re,numpy as np
+from PIL import Image
 sys.path.insert(0,"../build")
 from scipy.ndimage import gaussian_filter,map_coordinates,maximum_filter
 from fontTools import subset
@@ -39,10 +40,24 @@ for n,la,lo_ in(("rajgad",18.24599,73.68219),("torna",18.27607,73.62272)):
     x=(lo_-73.647)*105.72/8;y=(18.262-la)*110.65/8;i,j=int((y+1)/2*N),int((x+1)/2*N)
     w=h[i-14:i+15,j-14:j+15];m=np.unravel_index(w.argmax(),w.shape);i,j=i-14+m[0],j-14+m[1]
     pk[n]=[round((j+.5)/N*2-1,4),round((i+.5)/N*2-1,4)];print(n,pk[n],h[i,j])
-t=open("../build/template7.html",encoding="utf-8").read()
+# six high points for the six projects, west to east. Torna and Rajgad are two of them
+dem=np.load("../dem/rajgad-torna.npy");sc=dem.shape[0]/N;pj=[];el=[]
+for x,y in((-.482,-.068),(-.326,-.189),(-.104,-.221),(.025,.205),(.236,-.334),(.467,.225)):
+    i,j=int((y+1)/2*N),int((x+1)/2*N);w=h[i-8:i+9,j-8:j+9];m=np.unravel_index(w.argmax(),w.shape);i,j=i-8+m[0],j-8+m[1]
+    pj.append([round((j+.5)/N*2-1,4),round((i+.5)/N*2-1,4)]);r=dem[int(i*sc)-20:int(i*sc)+21,int(j*sc)-20:int(j*sc)+21]
+    el.append(f"{int(round(float(r.max())/10)*10):,} m")
+pj[1],pj[5]=pk["torna"],pk["rajgad"];el[1],el[5]="Torna, 1,403 m","Rajgad, 1,376 m";print(pj,el)
+t=open("../build/template9.html",encoding="utf-8").read()
 poster=b64(open("poster.webp","rb").read()) if os.path.exists("poster.webp") else ""
 dv=[ord(c) for c in set("राजगडतोरणा")]
 R={"F4":font("../fonts/Anek.ttf",410,lat,["kern","liga"]),"F6":font("../fonts/Anek.ttf",560,lat,["kern","liga"]),
- "FD":font("../fonts/AnekDeva.ttf",500,dv,["*"]),"DATA":b64(raw),"LO":str(round(float(lo),2)),"HI":str(round(float(hi),2)),"PEAKS":json.dumps(pk),"POSTER":poster}
+ "FD":font("../fonts/AnekDeva.ttf",500,dv,["*"]),"DATA":b64(raw),"LO":str(round(float(lo),2)),"HI":str(round(float(hi),2)),"PEAKS":json.dumps(pk),"PJ":json.dumps(pj),"POSTER":poster}
+for i,e in enumerate(el):R[f"E{i}"]=e
 for k,v in R.items():t=t.replace("{{"+k+"}}",v);print(k,len(v))
-open("index.html","w",encoding="utf-8").write(t);print(len(t))
+t=re.sub(r"\{\{T:([\w-]+)\}\}",lambda m:b64(open(f"img/t/{m.group(1)}.webp","rb").read()),t)
+def pic(m,embed):
+    p=f"img/{m.group(1)}.webp";W,H=Image.open(p).size
+    return f'src="{"data:image/webp;base64,"+b64(open(p,"rb").read()) if embed else p}" width="{W}" height="{H}"'
+# index.html loads the project pictures from img/; one.html carries them inside, for a copy that has to stand alone
+for name,embed in(("index.html",False),("one.html",True)):
+    o=re.sub(r"\{\{I:([\w-]+)\}\}",lambda m:pic(m,embed),t);assert "{{" not in o.split("<script type=\"module\">")[0],"unfilled";open(name,"w",encoding="utf-8").write(o);print(name,len(o))

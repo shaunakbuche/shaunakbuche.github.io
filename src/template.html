@@ -7,13 +7,13 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%239fbfe0' d='M1 27 12 8l6 9 4-5 9 15z'/%3E%3Cpath fill='%23f0b9a8' d='m12 8 6 9-5 10H1z'/%3E%3C/svg%3E">
 <title>Shaunak Buche</title>
-<script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.classList.add("build");setTimeout(function(){document.documentElement.classList.remove("build")},7000)}</script>
+<script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.classList.add("build");setTimeout(function(){document.documentElement.classList.remove("build")},11000)}</script>
 <style>
 /* Anek Latin and Anek Devanagari by Ek Type, SIL Open Font License 1.1 */
 @font-face{font-family:Anek;font-weight:400;src:url(data:font/woff2;base64,{{F4}}) format("woff2")}
 @font-face{font-family:Anek;font-weight:600;src:url(data:font/woff2;base64,{{F6}}) format("woff2")}
 @font-face{font-family:AnekD;font-weight:500;src:url(data:font/woff2;base64,{{FD}}) format("woff2")}
-:root{color-scheme:light;--ink:#1f1c26;--soft:#5f5a69;--rose:#a33f6b;--x:clamp(20px,6vw,104px);--cw:clamp(220px,min(23vw,36svh),350px);--ih:calc(var(--cw)*.68);--ch:calc(var(--ih) + 198px);--R:calc(var(--cw)*.866 + 48px)}
+:root{color-scheme:light;--ink:#1f1c26;--soft:#5f5a69;--rose:#a33f6b;--x:clamp(20px,6vw,104px);--cw:clamp(230px,min(27vw,41svh),440px);--ih:calc(var(--cw)*.66);--ch:calc(var(--ih) + clamp(146px,285px - var(--cw)*.5,190px));--R:calc(var(--cw)*.866 + 48px)}
 *{box-sizing:border-box}
 ::selection{background:#eadff5;color:var(--ink)}
 html{background:#fff;scroll-behavior:smooth;scrollbar-color:#cfc9d6 transparent}
@@ -42,8 +42,7 @@ main>*{min-height:100vh;min-height:100svh;padding:0 var(--x);display:flex;align-
 #top{align-items:flex-start;justify-content:space-between;flex-direction:column;padding-top:clamp(92px,15vh,150px);padding-bottom:30px}
 #top .t{width:min(37rem,100%)}
 #top .t p{font-size:clamp(1.1875rem,1rem + .55vw,1.5rem);line-height:1.42}
-.stop{min-height:112vh;min-height:112svh;scroll-margin-top:-6vh}
-.fly{min-height:100vh;min-height:100svh}
+.fly{min-height:80vh;min-height:80svh}
 .note{font-size:1rem;line-height:1.45;color:var(--soft);max-width:31rem}
 #contact{flex-direction:column;align-items:flex-start;justify-content:space-between;padding-top:clamp(92px,15vh,150px);padding-bottom:30px}
 .peak{position:fixed;left:0;top:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .3s ease;white-space:nowrap;will-change:transform}
@@ -51,22 +50,74 @@ main>*{min-height:100vh;min-height:100svh;padding:0 var(--x);display:flex;align-
 .peak span{position:absolute;left:0;bottom:46px;transform:translateX(-50%);text-align:center;font-size:1rem;line-height:1.25;color:var(--soft)}
 .peak b{display:block;font:500 1.5rem/1.3 AnekD,"Kohinoor Devanagari","Noto Sans Devanagari",sans-serif;color:var(--ink)}
 .peak i{position:absolute;left:-.5px;bottom:6px;width:1px;height:34px;background:#8d85a0}
-/* work: cards on a cylinder */
-#work{flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;background:radial-gradient(ellipse calc(var(--cw)*2.9) calc(var(--ch)*.5 + 200px) at 50% 50%,#fff 56%,#fff0);min-height:112vh;min-height:112svh;scroll-margin-top:-6vh;padding:56px 0 0;overflow-x:clip}
-#work .t{width:auto}
+/* work: six projects on six high points of the ridge, and the same six as cards on a cylinder */
+#work{position:relative;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;text-align:center;min-height:112vh;min-height:112svh;scroll-margin-top:-6vh;padding:0 0 calc(6svh + 12px);overflow-x:clip}
+#work .t{position:absolute;left:var(--x);top:calc(6svh + clamp(84px,13vh,132px));width:min(17rem,100% - var(--x)*2);text-align:left}
+#work .t p{font-size:1rem;line-height:1.45;color:var(--soft);margin-top:.5em}
 .ring{position:relative;width:100%;height:calc(var(--ch) + 70px);perspective:calc(var(--cw)*4.2);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .ring.drag{cursor:grabbing}
 .cyl{position:absolute;left:50%;top:44px;width:0;height:0;list-style:none;transform-style:preserve-3d;transform:translateZ(calc(var(--R)*-1)) rotateX(-9deg)}
-.card{position:absolute;left:calc(var(--cw)/-2);top:0;width:var(--cw);height:var(--ch);transform:rotateY(calc(var(--i)*60deg)) translateZ(var(--R));background:var(--tint);border:1px solid #e3dfea;border-radius:8px;overflow:hidden}
-.card:nth-child(1){--i:0;--tint:#e3f3ea}.card:nth-child(2){--i:1;--tint:#e1ecf8}.card:nth-child(3){--i:2;--tint:#e6e4f8}.card:nth-child(4){--i:3;--tint:#f3e3f1}.card:nth-child(5){--i:4;--tint:#f9e4e6}.card:nth-child(6){--i:5;--tint:#fbeadf}.card:nth-child(7){--i:6;--tint:#f4efd9}.card:nth-child(8){--i:7;--tint:#e4f1e0}
-.card a{display:block;height:100%;text-align:left;background:#fff;color:inherit;text-decoration:none;transition:opacity .18s ease;-webkit-user-drag:none}
-.pic{display:block;height:var(--ih);background:var(--tint) center/cover no-repeat}
-.card h3{padding:14px 16px 0}
+.card{position:absolute;left:calc(var(--cw)/-2);top:0;width:var(--cw);height:var(--ch);transform:rotateY(calc(var(--i)*60deg)) translateZ(var(--R));background:#fff;border:1px solid #e3dfea;border-radius:8px;overflow:hidden;text-align:left}
+.card:nth-child(1){--i:0;--tint:#e3f3ea}.card:nth-child(2){--i:1;--tint:#e1ecf8}.card:nth-child(3){--i:2;--tint:#e6e4f8}.card:nth-child(4){--i:3;--tint:#f3e3f1}.card:nth-child(5){--i:4;--tint:#f9e4e6}.card:nth-child(6){--i:5;--tint:#fbeadf}
+.card>*{transition:opacity .18s ease}
+.ring:not(.drag) .card.front{cursor:pointer}
+.pic{display:block;width:100%;height:var(--ih);object-fit:cover;background:var(--tint);border-bottom:1px solid #eeebf2;-webkit-user-drag:none}
+.card h3{padding:13px 16px 0}
 .card p{padding:2px 16px 0;font-size:1rem;line-height:1.4;color:var(--soft)}
-.card.away a{opacity:0}
-.ctl{display:flex;justify-content:center;gap:30px;font-size:1rem}
+.more{position:absolute;left:16px;bottom:9px;font:inherit;font-size:1rem;color:var(--ink);background:none;border:0;padding:6px 0;text-decoration:underline 1px #b8b0c2;text-underline-offset:.22em;transition:color .15s ease,text-decoration-color .15s ease}
+.card.away>*{opacity:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ctl{display:flex;justify-content:center;align-items:center;gap:20px;font-size:1rem;padding:2px 24px;border:1px solid #e3dfea;border-radius:999px;background:rgba(255,255,255,.94)}
+#work .t::before{content:"";position:absolute;inset:-46px -80px -56px -110px;z-index:-1;background:radial-gradient(closest-side,rgba(255,255,255,.97) 50%,#fff0)}
+/* the ridge in profile, through the six high points: drag along it to travel */
+.prof{display:block;width:min(480px,44vw);height:auto;overflow:visible;cursor:ew-resize;touch-action:pan-y}
+.prof path{fill:none;stroke:#8d85a0;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round}
+.pd{fill:#fff;stroke:#8d85a0;stroke-width:1.25}
+.pd.on{fill:var(--ink);stroke:var(--ink)}
+.pm{fill:var(--rose)}
+.pins .pin.off{opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s .2s}
 .ctl button{font:inherit;color:inherit;background:none;border:0;padding:10px 4px;text-decoration:underline 1px #b8b0c2;text-underline-offset:.22em;transition:transform .14s cubic-bezier(.23,1,.32,1),color .15s ease}
 .ctl button:active{transform:scale(.97)}
+/* a pin for each project, standing on its high point */
+.pin{position:fixed;left:0;top:0;z-index:3;width:0;height:0;padding:0;border:0;background:none;font:inherit;color:var(--soft);white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s;will-change:transform}
+.pins .pin{opacity:1;visibility:visible;transition:opacity .45s ease .1s}
+.pin::before{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff;border:1.5px solid #8d85a0;transition:background-color .2s ease,border-color .2s ease}
+.pin i{position:absolute;left:-.5px;bottom:5px;width:1px;height:var(--l,30px);background:#b3acc2;transition:height .3s cubic-bezier(.23,1,.32,1)}
+.pin span{position:absolute;left:0;bottom:calc(var(--l,30px) + 5px);transform:translateX(calc(-50% + var(--dx,0px)));padding:4px 8px;text-align:center;font-size:1rem;line-height:1.25;transition:bottom .3s cubic-bezier(.23,1,.32,1),color .15s ease}
+.pin b{font-weight:400}
+.pin small{display:none;font-size:.9375rem;color:var(--soft)}
+.pin.cur{color:var(--ink)}
+.pin.cur b{font-weight:600}
+.pin.cur small{display:block}
+.pin.cur::before{background:var(--rose);border-color:var(--rose)}
+.pin.cur i{background:#8d85a0}
+.pin:focus-visible{outline:0}
+.pin:focus-visible span{outline:2px solid var(--rose);outline-offset:0;border-radius:2px}
+/* a project opened: the longer story and its pictures */
+dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:inherit;overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(255,255,255,.8)}
+.sheet{position:relative;width:min(1080px,100% - 48px);margin:clamp(20px,6vh,60px) auto;padding:clamp(28px,4vw,56px);background:#fff;border:1px solid #e3dfea;border-radius:10px;box-shadow:0 22px 60px -30px rgba(42,32,72,.3)}
+.sheet article{display:grid;grid-template-columns:minmax(0,23rem) minmax(0,1fr);gap:clamp(28px,4.5vw,68px);align-items:start}
+.sheet article[hidden]{display:none}
+.txt{position:sticky;top:clamp(28px,4vw,56px)}
+.txt p{margin-top:.85em}
+.txt .links{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:1.3em}
+.figs{display:grid;gap:28px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border:1px solid #e3dfea;border-radius:6px;background:#f4f2f7}
+figcaption{margin-top:8px;font-size:1rem;line-height:1.4;color:var(--soft)}
+.x{position:sticky;top:14px;z-index:1;display:block;margin:-18px -18px 2px auto;font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:1px solid #d9d4e2;border-radius:999px;padding:5px 15px 4px;transition:transform .14s cubic-bezier(.23,1,.32,1),color .15s ease,border-color .15s ease}
+.x:active{transform:scale(.97)}
+.pager{display:flex;justify-content:space-between;gap:20px;margin-top:clamp(32px,5vw,56px);padding-top:18px;border-top:1px solid #e3dfea;font-size:1rem}
+.pager button{font:inherit;color:var(--soft);background:none;border:0;padding:8px 0;text-align:left;transition:color .15s ease}
+.pager button+button{text-align:right}
+.pager b{display:block;font-weight:600;font-size:1.125rem;color:var(--ink);transition:color .15s ease}
+dialog[open] .sheet{animation:rise .28s cubic-bezier(.23,1,.32,1)}
+dialog[open]::backdrop{animation:fade .22s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}}
+@keyframes fade{from{opacity:0}}
+@media(max-height:700px){.txt{position:static}}
+@media(max-height:720px) and (min-width:761px){:root{--ch:calc(var(--ih) + 108px)}.card p{display:none}}
 /* opening: agents put the page together */
 .build #top h1,.build #top .t p,.build nav a,.build #top .note{opacity:0}
 .agents{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden;transition:opacity .3s ease}
@@ -78,55 +129,101 @@ main>*{min-height:100vh;min-height:100svh;padding:0 var(--x);display:flex;align-
 .agent span{position:absolute;left:15px;top:17px;padding:1px 9px 0;border-radius:4px 11px 11px 11px;background:var(--c);font-size:.875rem;line-height:1.55;white-space:nowrap}
 .frame{position:absolute;border:1px dashed #a6a1cf;border-radius:3px;opacity:0;transition:opacity .25s ease}
 .caret{position:absolute;left:0;top:0;width:2px;background:var(--rose);opacity:0}
-@media(hover:hover) and (pointer:fine){a:hover,.ctl button:hover{color:var(--rose);text-decoration-color:var(--rose)}.touch{display:none}}
+@media(hover:hover) and (pointer:fine){a:hover,.ctl button:hover,.more:hover,.ring:not(.drag) .card.front:hover .more{color:var(--rose);text-decoration-color:var(--rose)}.pin:hover,.pager button:hover b,.x:hover{color:var(--rose)}.x:hover{border-color:var(--rose)}.touch{display:none}}
 @media not all and (hover:hover) and (pointer:fine){.mouse{display:none}}
 @media(max-width:760px){
-:root{--cw:240px;--ch:326px;--ih:118px;--R:236px}
+:root{--cw:262px;--ih:172px;--ch:334px;--R:254px}
 .t p{font-size:1.125rem}
-.card h3{padding:12px 14px 0}.card p{padding:2px 14px 0}
+.card h3{padding:12px 14px 0}.card p{padding:2px 14px 0}.more{left:14px;bottom:1px;padding:12px 16px 12px 0}
 nav{left:0;padding:16px var(--x) 8px;background:linear-gradient(#fff 62%,#fff0)}
 #top{padding-top:84px}
 #top .t p{font-size:1.1875rem}
-.stop{align-items:flex-start;padding-top:calc(58svh - 48px);min-height:118svh;scroll-margin:0}
-.stop .t{flex:none;width:calc(100% + var(--x)*2);margin:0 calc(var(--x)*-1);padding:48px var(--x) 64px;background:linear-gradient(#fff0,#fff 48px calc(100% - 64px),#fff0)}
-#work{justify-content:flex-start;padding-top:34svh;gap:14px;min-height:122svh;scroll-margin:0;background:none}
-.ring{perspective:900px}
+#work{justify-content:flex-start;padding:clamp(200px,100svh - 446px,39svh) 0 0;gap:10px;min-height:122svh;scroll-margin:0;background:none}
+#work .t{position:static;align-self:stretch;width:auto;padding:0 var(--x)}
+.pin span{display:none;padding:10px 12px}.pin.cur span{display:block}
+.pin::after{content:"";position:absolute;left:-22px;top:-22px;width:44px;height:44px}
+.ctl{gap:10px;padding:0 14px}
+#work .t::before{display:none}
+.prof{width:min(210px,100vw - 190px)}
+.sheet{width:100%;min-height:100%;margin:0;border:0;border-radius:0;box-shadow:none;padding:22px var(--x) 36px}
+.sheet article{grid-template-columns:minmax(0,1fr);gap:28px}
+.txt{position:static}
+.txt h2{padding-right:84px}
+.x{margin:0 0 -38px auto}
+.ring{perspective:900px;height:calc(var(--ch) + 36px)}.cyl{top:-14px}#work .t p{display:none}
 #contact{padding-top:96px}
 .peak b{font-size:1.25rem}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a,.peak,.peak.on,.card a,.ctl button{transition:none}}
+@media(max-width:760px) and (max-height:740px){:root{--ih:140px;--ch:302px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a,.peak,.peak.on,.card>*,.ctl button,.pin,.pins .pin,.pin i,.pin span,.more,.x{transition:none}dialog[open] .sheet,dialog[open]::backdrop{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="land" aria-hidden="true"></canvas>
-<nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#contact">Contact</a></nav>
 <div class="peak" id="p-torna" aria-hidden="true"><i></i><span><b lang="mr">तोरणा</b>Torna, 1,403 m</span></div>
 <div class="peak" id="p-rajgad" aria-hidden="true"><i></i><span><b lang="mr">राजगड</b>Rajgad, 1,376 m</span></div>
+<button type="button" class="pin"><i></i><span><b>Belonging study</b><small>{{E0}}</small></span></button>
+<button type="button" class="pin"><i></i><span><b>FANG</b><small>{{E1}}</small></span></button>
+<button type="button" class="pin"><i></i><span><b>Vigil</b><small>{{E2}}</small></span></button>
+<button type="button" class="pin"><i></i><span><b>ASCEND</b><small>{{E3}}</small></span></button>
+<button type="button" class="pin"><i></i><span><b>Student council</b><small>{{E4}}</small></span></button>
+<button type="button" class="pin"><i></i><span><b>Seoul</b><small>{{E5}}</small></span></button>
 <main>
 <section id="top">
-<div class="t"><h1>Shaunak Buche</h1><p>I’m a high school senior in Georgia. Most of what I work on comes back to disability: in classrooms, in research and in student government.</p></div>
+<div class="t"><h1>Shaunak Buche</h1><p>Most of what I work on comes back to disability: in classrooms, in research and in student government.</p></div>
 <p class="note">Rajgad and Torna, two hill forts on one ridge in Maharashtra, drawn from real elevation data. <span class="mouse">Move your cursor to see the map under it. Drag the hill to spin it.</span><span class="touch">Tap the hill to spin it.</span></p>
 </section>
 <section id="work">
-<div class="t"><h2>Work</h2></div>
+<div class="t"><h2>Work</h2><p>Six projects on six high points of the ridge. Pick a peak, turn the cards or drag along the line.</p></div>
 <div class="ring" role="group" aria-roledescription="carousel" aria-label="Projects" tabindex="0"><ul class="cyl">
-<li class="card"><a href="https://github.com/shaunakbuche/belonging-map" draggable="false"><span class="pic"></span><h3>Harvard belonging study</h3><p>Kids drop pins on a map of their school to show where they feel welcome and where they don’t. I help a Harvard team read those maps.</p></a></li>
-<li class="card"><a href="https://shaunakbuche.github.io/fang/" draggable="false"><span class="pic"></span><h3>FANG</h3><p>Pilots drain fuel into a cup before flying to check for water. Vishesh Sood and I designed one that also catches microbes. Next we build it.</p></a></li>
-<li class="card"><a href="https://github.com/shaunakbuche/vigil-dashboard" draggable="false"><span class="pic"></span><h3>Vigil</h3><p>A headband that watches a patient’s vital signs so nurses hear about trouble early. We blew up three of them along the way.</p></a></li>
-<li class="card"><a href="https://ascendlearningguide.info" draggable="false"><span class="pic"></span><h3>ASCEND</h3><p>Free lessons about disability for students, teachers and families. I started because the version I needed didn’t exist. There are 14 now.</p></a></li>
-<li class="card"><a href="https://nasc.principals.org/leadership-development/national-student-council/nsc-officers-26-27/" draggable="false"><span class="pic"></span><h3>NASC VP of Advocacy</h3><p>I push student councils nationwide to take on digital safety and disability inclusion, so the students most affected aren’t the last ones asked.</p></a></li>
-<li class="card"><a href="https://www.nsliforyouth.org/" draggable="false"><span class="pic"></span><h3>NSLI-Y in Seoul</h3><p>Six weeks in Seoul on a State Department scholarship. I lived with a host family and taught lessons at two schools, in Korean.</p></a></li>
+<li class="card"><img class="pic" src="data:image/webp;base64,{{T:belong}}" width="560" height="370" alt="" draggable="false"><h3>Harvard belonging study</h3><p>Where kids feel welcome at school, drawn on a map.</p><button type="button" class="more">Read more<span class="vh"> about Harvard belonging study</span></button></li>
+<li class="card"><img class="pic" src="data:image/webp;base64,{{T:fang}}" width="560" height="370" alt="" draggable="false"><h3>FANG</h3><p>A pilot’s fuel cup that also checks for microbes.</p><button type="button" class="more">Read more<span class="vh"> about FANG</span></button></li>
+<li class="card"><img class="pic" src="data:image/webp;base64,{{T:vigil}}" width="560" height="370" alt="" draggable="false"><h3>Vigil</h3><p>A headband that watches a patient’s vital signs.</p><button type="button" class="more">Read more<span class="vh"> about Vigil</span></button></li>
+<li class="card"><img class="pic" src="data:image/webp;base64,{{T:ascend}}" width="560" height="370" alt="" draggable="false"><h3>ASCEND</h3><p>Free lessons about disability for anyone who wants them.</p><button type="button" class="more">Read more<span class="vh"> about ASCEND</span></button></li>
+<li class="card"><img class="pic" src="data:image/webp;base64,{{T:nasc}}" width="560" height="370" alt="" draggable="false"><h3>NASC VP of Advocacy</h3><p>Bringing digital safety and inclusion to student councils.</p><button type="button" class="more">Read more<span class="vh"> about NASC VP of Advocacy</span></button></li>
+<li class="card"><img class="pic" src="data:image/webp;base64,{{T:nsliy}}" width="560" height="370" alt="" draggable="false"><h3>NSLI-Y in Seoul</h3><p>Six weeks in Seoul, learning Korean with a host family.</p><button type="button" class="more">Read more<span class="vh"> about NSLI-Y in Seoul</span></button></li>
 </ul></div>
-<p class="ctl"><button type="button" data-d="-1">Previous</button><button type="button" data-d="1">Next</button></p>
+<div class="ctl"><button type="button" data-d="-1">Previous</button><svg class="prof" viewBox="0 0 500 56" aria-hidden="true"><path d="M14 40H486"/><circle class="pd" r="3.5" cx="14.0" cy="40"/><circle class="pd" r="3.5" cx="108.4" cy="40"/><circle class="pd" r="3.5" cx="202.8" cy="40"/><circle class="pd" r="3.5" cx="297.2" cy="40"/><circle class="pd" r="3.5" cx="391.6" cy="40"/><circle class="pd" r="3.5" cx="486.0" cy="40"/><circle class="pm" r="5.5" cx="14" cy="40"/></svg><button type="button" data-d="1">Next</button></div>
 </section>
-<section class="stop" id="about"><div class="t"><h2>About</h2><p>Marathi is my first language, and I’m learning Korean. Two years ago I started writing free lessons about disability because the version I needed didn’t exist. I’ve kept at it since.</p></div></section>
 <div class="fly" aria-hidden="true"></div>
-<section class="stop" id="more"><div class="t"><h2>Outside of work</h2><p>I’m an Eagle Scout, and this year my Order of the Arrow lodge elected me Lodge Chief.</p></div></section>
+<div class="fly" aria-hidden="true"></div>
+<div class="fly" aria-hidden="true"></div>
 <section id="contact">
 <div class="t"><h2>Contact</h2><p>My code is on <a href="https://github.com/shaunakbuche">GitHub</a>.</p></div>
 <p class="note">Terrain data courtesy of the U.S. Geological Survey, via Mapzen.</p>
 </section>
 </main>
+<dialog id="pj">
+<div class="sheet">
+<button type="button" class="x" data-close>Close</button>
+<article id="belonging" hidden>
+<div class="txt"><h2 id="pj-t0">Harvard belonging study</h2><p>A team at the Harvard Graduate School of Education hands fifth to eighth graders a map of their school and asks them to mark it. Where do you feel you belong? Where do you feel shut out? I’m a research assistant on that study.</p><p>My part is reading what the students marked, close to 1,500 spots from 177 kids. A map covered in pins looks convincing, and that’s the risk. A few students who drop a lot of pins can make one hallway look like the worst place in the building. So the counting goes by student, not by pin, and any number that comes from fewer than ten kids stays hidden.</p><p>What the students said belongs to them, so none of it is on this page. The pictures come from a rewrite of the method that I put on GitHub, and it runs on made-up data.</p><p class="links"><a href="https://github.com/shaunakbuche/belonging-map">See the code on GitHub</a></p></div>
+<div class="figs"><figure><img loading="lazy" decoding="async" {{I:belong-pins}} alt="Dots scattered across a floor plan with five rooms."><figcaption>Made-up pins on a made-up floor plan.</figcaption></figure><figure><img loading="lazy" decoding="async" {{I:belong-gap}} alt="Chart of the gap between two groups in five rooms."><figcaption>The gap between two invented groups, room by room. Only the main office stands out, and that’s where the test data hid one.</figcaption></figure></div>
+</article>
+<article id="fang" hidden>
+<div class="txt"><h2 id="pj-t1">FANG</h2><p>Before every flight, a pilot drains a little fuel into a clear cup and holds it up to the light to look for water. Water is where microbes grow, and the cup can’t show you those.</p><p>Vishesh Sood and I designed a cup that can. Water sinks to a small window at the bottom. An ultraviolet light makes bacteria and fungi glow, and the cup reads that glow in two colors so it can tell it apart from the glow of the fuel. A minute later one light turns green, yellow or red.</p><p>Right now FANG is a circuit board design, a 3D model, code that passes its tests and a paper. Every result so far is simulated. Building the first cup and testing it on a bench comes next.</p><p class="links"><a href="https://shaunakbuche.github.io/fang/">Visit the FANG site</a><a href="https://github.com/shaunakbuche/fang">See the code on GitHub</a></p></div>
+<div class="figs"><figure><img loading="lazy" decoding="async" {{I:fang-cup}} alt="3D render of a clear cup pulled apart into its layers."><figcaption>The cup pulled apart: clear cup, window, sensor board and base.</figcaption></figure><figure><img loading="lazy" decoding="async" {{I:fang-board}} alt="Render of a round green circuit board."><figcaption>The circuit board, 70 mm across.</figcaption></figure><figure><img loading="lazy" decoding="async" {{I:fang-colors}} alt="Chart of two glow curves, one for jet fuel and one for microbes."><figcaption>Fuel and microbes glow in different colors, so the cup reads two. This chart is simulated.</figcaption></figure></div>
+</article>
+<article id="vigil" hidden>
+<div class="txt"><h2 id="pj-t2">Vigil</h2><p>On a regular hospital floor, nurses check each patient’s vital signs every few hours. A lot can change between checks.</p><p>Vigil is a headband with a thin, bendable circuit board inside. From the forehead it picks up heart rate, breathing, temperature and pulse, then sends them over Bluetooth to a dashboard, so a nurse hears about trouble early.</p><p>I’m a co-founder and I run the team. We blew up three of them along the way. It’s still a prototype, not a medical device.</p><p class="links"><a href="https://github.com/shaunakbuche/vigil-dashboard">See the dashboard code</a><a href="https://github.com/shaunakbuche/vigil-headband">See the headband hardware</a></p></div>
+<div class="figs"><figure><img loading="lazy" decoding="async" {{I:vigil-headband}} alt="3D render of a grey headband on a model head."><figcaption>A render of the headband.</figcaption></figure><figure><img loading="lazy" decoding="async" {{I:vigil-band}} alt="A grey fabric headband lying flat."><figcaption>The fabric band.</figcaption></figure><figure><img loading="lazy" decoding="async" {{I:vigil-dashboard}} alt="Dark dashboard with a pulse line, heart rate and breathing charts."><figcaption>The dashboard, showing practice patients with made-up readings.</figcaption></figure><figure><img loading="lazy" decoding="async" {{I:vigil-board}} alt="Layout drawing of a long, narrow circuit board."><figcaption>The bendable circuit board, 185 mm long.</figcaption></figure></div>
+</article>
+<article id="ascend" hidden>
+<div class="txt"><h2 id="pj-t3">ASCEND</h2><p>Two years ago I started writing lessons about disability because the version I needed didn’t exist.</p><p>ASCEND is now 14 lessons, about five hours in all, with separate starting points for students, teachers and parents. It’s free, there’s no account to make, and a penguin named Echo keeps you company.</p><p>The newest part is a map of the words used for disability in 100 countries. It shows which words disabled people chose for themselves and which ones they’ve left behind.</p><p class="links"><a href="https://ascendlearningguide.info">Visit ascendlearningguide.info</a></p></div>
+<div class="figs"><figure><img loading="lazy" decoding="async" {{I:ascend-home}} alt="The ASCEND home page, with a welcome message and a penguin in the corner."><figcaption>The front page.</figcaption></figure><figure><img loading="lazy" decoding="async" {{I:ascend-lessons}} alt="A list of lessons, starting with Understanding Disabilities."><figcaption>The lesson list.</figcaption></figure><figure><img loading="lazy" decoding="async" {{I:ascend-lesson1}} alt="The first lesson, titled Understanding Disabilities."><figcaption>Lesson 1, Understanding Disabilities.</figcaption></figure><figure><img loading="lazy" decoding="async" {{I:ascend-map}} alt="A panel inviting readers to explore the ASCEND Language Map."><figcaption>The language map.</figcaption></figure></div>
+</article>
+<article id="nasc" hidden>
+<div class="txt"><h2 id="pj-t4">NASC VP of Advocacy</h2><p>Students are usually the last people asked about their own schools. I ran for Vice President of Advocacy at the National Association of Student Councils to change that, and I hold the office this school year.</p><p>My two issues are digital safety and disability inclusion. The job is getting student councils around the country to take them on, and making sure the students most affected are in the room when they do.</p><p>In November I spoke at the National Education Advocacy Summit in Washington, and the next day I went to congressional offices on Capitol Hill.</p><p class="links"><a href="https://nasc.principals.org/leadership-development/national-student-council/nsc-officers-26-27/">See the national officers page</a></p></div>
+<div class="figs"><figure><img loading="lazy" decoding="async" {{I:nasc-speaking}} alt="Shaunak speaking at a podium beside a screen that reads Monday Welcome."><figcaption>Speaking at the National Education Advocacy Summit, November 2026.</figcaption></figure><figure><img loading="lazy" decoding="async" {{I:nasc-capitol}} alt="A large group standing in front of the U.S. Capitol."><figcaption>The summit group outside the Capitol.</figcaption></figure></div>
+</article>
+<article id="nsliy" hidden>
+<div class="txt"><h2 id="pj-t5">NSLI-Y in Seoul</h2><p>NSLI-Y is a State Department scholarship that sends high school students abroad to learn a language. I spent six weeks of summer 2026 in Seoul learning Korean.</p><p>I lived with a host family, took Korean classes, and taught lessons at two schools, in Korean.</p><p>Korean is my third language, after Marathi and English.</p><p class="links"><a href="https://www.nsliforyouth.org/">Read about NSLI-Y</a></p></div>
+<div class="figs"><figure><img loading="lazy" decoding="async" {{I:nsliy-certificate}} alt="Certificate from the United States Department of State for the 2026 NSLI-Y Korean summer program."><figcaption>The certificate from the State Department.</figcaption></figure></div>
+</article>
+<p class="pager"><button type="button" data-go="-1">Previous<b></b></button><button type="button" data-go="1">Next<b></b></button></p>
+</div>
+</dialog>
 <div class="agents" aria-hidden="true">
 <div class="caret"></div>
 <div class="agent" id="ag-l" style="--c:#c9ecd9"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2.5 2.5l4.6 12 2-4.9 4.9-2z"/></svg><span>Layout</span></div>
@@ -135,7 +232,7 @@ nav{left:0;padding:16px var(--x) 8px;background:linear-gradient(#fff 62%,#fff0)}
 </div>
 <script id="d" type="text/plain">{{DATA}}</script>
 <script type="module">
-const N=512,LO={{LO}},HI={{HI}},PK={{PEAKS}},EX=2.1/8000;
+const N=512,LO={{LO}},HI={{HI}},PK={{PEAKS}},PJ={{PJ}},EX=2.1/8000;
 const cv=document.getElementById("land"),root=document.documentElement,still=matchMedia("(prefers-reduced-motion:reduce)");
 const poster="{{POSTER}}";
 const phone=()=>innerWidth<=760;
@@ -145,17 +242,19 @@ const sub=(a,b)=>a.map((x,i)=>x-b[i]),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),n
 //      tx    tz    dist  yaw   pitch  sx    sy   map mist  sunAz sunEl m0   m1   glow          dust
 const W=[
  [ .07, .05, 2.36, 14,  20,  .06,-.43, 0, .60,  -64, 30, -.9,-.8, 1.0,.865,.80, 0],
- [ .05, .02, 2.25, 0,   89,  .00, .00, 1, .00,  -50, 40, -.9,-.8, 1.0,.90,.84, 0],
- [ .42, .20, 1.22, -26, 22,  .36,-.10, 0, .50, -118, 34,  .30,.52, 1.0,.93,.80, 0],
+ [ .04,-.02, 1.85, 10,  18,  .00, .46, 0, .50,  -58, 32, -.9,-.8, 1.0,.885,.82, 0],
+ [ .42, .20, 1.22, -26, 22,  .12,-.10, 0, .50, -118, 34, -.9,-.8, 1.0,.93,.80, 0],
  [ .08, .03,  .86,   8, 12,  .10,-.10, 0, .66,  -70, 30, -.9,-.8, 1.0,.90,.80, 0],
- [-.30,-.16, 1.30, 38,  25,  .36,-.12, 0, .48,  -26, 34,  .30,.52, 1.0,.86,.86, 0],
+ [-.30,-.16, 1.30, 38,  25, -.10,-.12, 0, .48,  -26, 34, -.9,-.8, 1.0,.86,.86, 0],
  [ .06, .00, 2.20, 200, 14,  .06,-.30, 0, .72,  128, 20, -.9,-.8, 1.0,.80,.80, .37]];
+/* in Work the camera looks at each project's peak from its own side */
+const YW=[44,34,12,-4,-22,-30];
 const P=[
  [ .09, .03, 4.4, 8,  25,  .00,-.22, 0, .60,  -64, 30, -.9,-.8, 1.0,.865,.80, 0],
- [ .05, .02, 3.0, 0,   89,  .00, .52, 1, .00,  -50, 40,  .56,.70, 1.0,.90,.84, 0],
- [ .44, .20, 1.9, -26, 24,  .00, .34, 0, .50, -118, 34,  .36,.52, 1.0,.93,.80, 0],
+ [ .04,-.02, 3.3, 10,  22,  .00, .54, 0, .50,  -58, 32,  .57,.70, 1.0,.885,.82, 0],
+ [ .44, .20, 1.9, -26, 24,  .00, .06, 0, .50, -118, 34, -.9,-.8, 1.0,.93,.80, 0],
  [ .08, .03, 1.6,   8, 15,  .00,-.12, 0, .66,  -70, 30, -.9,-.8, 1.0,.90,.80, 0],
- [-.32,-.18, 1.9, 38,  26,  .00, .34, 0, .48,  -26, 34,  .36,.52, 1.0,.86,.86, 0],
+ [-.32,-.18, 1.9, 38,  26,  .00, .06, 0, .48,  -26, 34, -.9,-.8, 1.0,.86,.86, 0],
  [ .06, .00, 4.2, 194, 17,  .00,-.16, 0, .72,  128, 20, -.9,-.8, 1.0,.80,.80, .37]];
 const NOISE=`float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
@@ -164,7 +263,7 @@ const VS=`#version 300 es
 precision highp float;in vec2 g;uniform mat4 M;uniform sampler2D T;uniform float flatn;out vec3 w;
 void main(){float h=textureLod(T,g*.5+.5,0.).r;w=vec3(g.x,h,g.y);gl_Position=M*vec4(g.x,h*(1.-flatn),g.y,1.);}`;
 const FS=`#version 300 es
-precision highp float;in vec3 w;out vec4 o;uniform sampler2D T,R;uniform vec3 sun,eye,glow;uniform float map,mist,time,tall,wipe,px,side,dis,topf;uniform vec2 mask,res,wdir;
+precision highp float;in vec3 w;out vec4 o;uniform sampler2D T,R;uniform vec3 sun,eye,glow,spot;uniform float map,mist,time,tall,wipe,px,side,dis,topf;uniform vec2 mask,res,wdir;
 ${NOISE}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*ns(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
 float line(float v,float wd){float f=fwidth(v);return (1.-smoothstep(wd*.5,wd*.5+1.,abs(fract(v-.5)-.5)/f))*(1.-smoothstep(.22,.55,f));}
@@ -190,6 +289,7 @@ void main(){
  float a=max(line(m/50.,px)*.55,line(m/250.,px*1.35)*.9);
  vec3 lc=mix(mix(vec3(.40,.70,.62),vec3(.38,.58,.78),smoothstep(.05,.45,e)),vec3(.88,.45,.45),smoothstep(.45,.9,e));
  vec3 rel=mix(c,mix(c,lc*.86,.8),a*.34);
+ float sp=spot.z*exp(-dot(w.xz-spot.xy,w.xz-spot.xy)/.016);rel=mix(rel,rel*vec3(1.05,.90,.935)+vec3(.045,.0,.03),sp);
  vec3 fl=mix(vec3(1.),lc,a*.8);
  /* the cursor's wet trail shows the other drawing of the hill */
  vec2 su=gl_FragCoord.xy/res;
@@ -264,23 +364,38 @@ async function data(){
  return{o,hAt:(x,z)=>at(Math.round((x+1)/2*N-.5),Math.round((z+1)/2*N-.5))};
 }
 
-/* work: the cylinder of cards. Drag or flick it, it keeps its momentum and settles on a card */
-const cardImgs=[...document.querySelectorAll(".pic")];
+/* a project opens as a sheet with the longer story and its pictures */
+const dlg=document.getElementById("pj"),arts=[...dlg.querySelectorAll("article")],NP=arts.length,wrap=i=>((i%NP)+NP)%NP,pager=[...dlg.querySelectorAll(".pager button")];
+let ringAt=0,onRing=null,ringGo=null,ringSet=null,openAt=-1,zoomI=0,onOpen=null,pushed=false;
+const hashAt=()=>arts.findIndex(a=>"#"+a.id==location.hash);
+function show(i,hist=true){
+ i=wrap(i);arts.forEach((a,k)=>a.hidden=k!=i);dlg.setAttribute("aria-labelledby","pj-t"+i);
+ for(const b of pager)b.lastElementChild.textContent=arts[wrap(i+ +b.dataset.go)].querySelector("h2").textContent;
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;openAt=zoomI=i;ringGo&&ringGo(i);onOpen&&onOpen();
+ if(hist){const h="#"+arts[i].id;if(pushed)history.replaceState({pj:1},"",h);else{history.pushState({pj:1},"",h);pushed=true}}
+}
+dlg.addEventListener("close",()=>{openAt=-1;onOpen&&onOpen();requestAnimationFrame(()=>document.querySelectorAll(".more")[zoomI].focus({preventScroll:true}));if(pushed){pushed=false;history.back()}else if(hashAt()>=0)history.replaceState(null,"",location.pathname+location.search)});
+dlg.addEventListener("click",e=>{const b=e.target.closest(".pager button");if(b)show(openAt+ +b.dataset.go);else if(e.target==dlg||e.target.closest("[data-close]"))dlg.close()});
+dlg.addEventListener("keydown",e=>{if((e.key=="ArrowRight"||e.key=="ArrowLeft")&&!e.metaKey&&!e.altKey&&!e.ctrlKey){e.preventDefault();show(openAt+(e.key=="ArrowRight"?1:-1))}});
+addEventListener("popstate",()=>{const i=hashAt();if(i>=0){pushed=true;show(i,false)}else if(dlg.open){pushed=false;dlg.close()}});
+/* work: the cylinder of cards. Drag or flick it, it keeps its momentum and settles on a card. The card in front opens */
 {
  const ring=document.querySelector(".ring"),cyl=ring.firstElementChild,cards=[...cyl.children],n=cards.length,step=360/n;
- let a=0,v=0,seek=null,dr=null,rf=0,lt=0,sup=false;
- const cur=()=>Math.round(-a/step);
- const put=()=>{cyl.style.transform=`translateZ(calc(var(--R)*-1)) rotateX(-9deg) rotateY(${a.toFixed(2)}deg)`;const f=((cur()%n)+n)%n;cards.forEach((c,i)=>{c.classList.toggle("away",Math.cos((i*step+a)*rad)<0);c.classList.toggle("front",i==f)})};
+ let a=0,v=0,seek=null,dr=null,rf=0,lt=0,sup=false,held=false;
+ const cur=()=>Math.round(-a/step),aim=()=>seek!=null?Math.round(-seek/step):cur(),near=(i,f)=>f+((((i-f)%n)+n+n/2)%n-n/2);
+ const put=()=>{cyl.style.transform=`translateZ(calc(var(--R)*-1)) rotateX(-9deg) rotateY(${a.toFixed(2)}deg)`;const f=((cur()%n)+n)%n;cards.forEach((c,i)=>{c.classList.toggle("away",Math.cos((i*step+a)*rad)<0);c.classList.toggle("front",i==f)});ringAt=-a/step;onRing&&onRing()};
  const kick=()=>{if(!rf)rf=requestAnimationFrame(run)};
  function run(now){
   rf=0;const dt=Math.min(.05,(now-(lt||now))/1000);lt=now;
-  if(!dr){
+  if(!dr&&!held){
    if(seek!=null){v+=(-90*(a-seek)-19*v)*dt;a+=v*dt;if(Math.abs(a-seek)<.05&&Math.abs(v)<2){a=seek;v=0;seek=null}}
    else{v+=(-40*step/TAU*Math.sin(TAU*a/step)-4.5*v)*dt;a+=v*dt;if(Math.abs(v)<1&&Math.abs(Math.sin(Math.PI*a/step))<.004&&Math.cos(TAU*a/step)>0){a=Math.round(a/step)*step;v=0}}
   }
-  put();if(dr||seek!=null||v)kick();else lt=0;
+  put();if(!held&&(dr||seek!=null||v||Math.abs(Math.sin(Math.PI*a/step))>.004))kick();else lt=0;
  }
  const go=i=>{seek=-i*step;if(still.matches){a=seek;v=0;seek=null;put()}else kick()};
+ ringSet=(f,hold)=>{const c=-a/step;a=-(c+((((f-c)%n)+n+n/2)%n-n/2))*step;v=0;seek=null;held=hold;put();if(!hold)kick()};
+ ringGo=i=>{const f=aim(),t=near(i,f);if(t!=f||Math.abs(a+t*step)>.5)go(t)};
  ring.addEventListener("pointerdown",e=>{if(e.button)return;dr={id:e.pointerId,x:e.clientX,a0:a,lt:performance.now(),v:0,on:false};sup=false});
  ring.addEventListener("pointermove",e=>{
   if(!dr||e.pointerId!=dr.id)return;const dx=e.clientX-dr.x;
@@ -291,12 +406,14 @@ const cardImgs=[...document.querySelectorAll(".pic")];
  ring.addEventListener("dragstart",e=>e.preventDefault());
  ring.addEventListener("click",e=>{
   if(sup){sup=false;e.preventDefault();e.stopPropagation();return}
-  const c=e.target.closest(".card");if(!c)return;const f=cur(),dl=(((cards.indexOf(c)-f)%n)+n+n/2)%n-n/2;if(dl){e.preventDefault();go(f+dl)}},true);
- ring.addEventListener("keydown",e=>{if(e.key=="ArrowRight"||e.key=="ArrowLeft"){e.preventDefault();go((seek!=null?Math.round(-seek/step):cur())+(e.key=="ArrowRight"?1:-1))}});
- ring.addEventListener("focusin",e=>{const c=e.target.closest(".card");if(c&&e.target.matches(":focus-visible")){const f=cur(),dl=(((cards.indexOf(c)-f)%n)+n+n/2)%n-n/2;if(dl)go(f+dl)}});
- for(const b of document.querySelectorAll(".ctl button"))b.addEventListener("click",()=>go((seek!=null?Math.round(-seek/step):cur())+ +b.dataset.d));
+  const c=e.target.closest(".card");if(!c)return;const i=cards.indexOf(c),f=cur();
+  if(e.detail&&near(i,f)!=f)go(near(i,f));else show(i)},true);
+ ring.addEventListener("keydown",e=>{if(e.key=="ArrowRight"||e.key=="ArrowLeft"){e.preventDefault();go(aim()+(e.key=="ArrowRight"?1:-1))}});
+ ring.addEventListener("focusin",e=>{const c=e.target.closest(".card");if(c&&e.target.matches(":focus-visible")){const f=cur(),t=near(cards.indexOf(c),f);if(t!=f)go(t)}});
+ for(const b of document.querySelectorAll(".ctl button"))b.addEventListener("click",()=>go(aim()+ +b.dataset.d));
  put();
 }
+if(hashAt()>=0){document.getElementById("work").scrollIntoView({behavior:"instant",block:"center"});show(hashAt(),false)}
 /* opening: three agents put the first screen together while you watch. Any input skips it */
 function build(done){
  const box=document.querySelector(".agents");
@@ -329,7 +446,7 @@ function build(done){
  const skip=e=>{if(e.type!="scroll"||scrollY>30)fin()},evs=["wheel","keydown","pointerdown","touchstart","resize","scroll"];
  for(const k of evs)addEventListener(k,skip,{capture:true,passive:true});
  function step(now){
-  if(!t0)t0=now;const t=(now-t0)/1000;let car=null;
+  if(!t0)t0=now;const t=(now-t0)/1600;let car=null;
   I.forEach((s,i)=>{
    const q=ez((t-s.d0)/(s.d1-s.d0)),f=(t-s.a)/(s.b-s.a);
    s.fr.style.clipPath=q>=1?"":`inset(0 ${((1-q)*100).toFixed(1)}% ${((1-q)*100).toFixed(1)}% 0)`;s.fr.style.opacity=t<s.d0||t>s.b-.05?0:1;
@@ -355,7 +472,7 @@ async function start(){
  const{o,hAt}=await data();
  const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(x);return x};
  const prog=(v,f,names)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.bindAttribLocation(p,0,"g");gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw gl.getProgramInfoLog(p);const u={};for(const n of names)u[n]=gl.getUniformLocation(p,n);return{p,u}};
- const A=prog(VS,FS,["M","T","R","flatn","sun","eye","glow","map","mist","time","tall","wipe","px","mask","res","side","dis","topf","wdir"]);
+ const A=prog(VS,FS,["M","T","R","flatn","sun","eye","glow","map","mist","time","tall","wipe","px","mask","res","side","dis","topf","wdir","spot"]);
  const D=prog(PV,PF,["M","T","flatn","sun","glow","time","tall","ps","mask","side","dis","wdir"]);
  const Q=prog(QV,QF,["S","rs","a","b","vel","dt","on","asp","sub"]);
  const lin=()=>{for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v)};
@@ -368,8 +485,24 @@ async function start(){
  const secs=[...document.querySelectorAll("main>*")],rest=secs.map(s=>!s.classList.contains("fly")),tall=(HI-LO)*EX,main=document.querySelector("main");
  let tops=[],edge=0,w=0,h=0,dpr=1,tr=null,heroB=0;
  const fl=!!(gl.getExtension("EXT_color_buffer_float")||gl.getExtension("EXT_color_buffer_half_float"));
- const hero=document.querySelector("#top .t"),note=document.querySelector("#top .note");
+ const hero=document.querySelector("#top .t"),note=document.querySelector("#top .note"),ringEl=document.querySelector(".ring"),wsec=document.getElementById("work");
  const labels=[["torna",[0,4]],["rajgad",[0,2]]].map(([n,on])=>({el:document.getElementById("p-"+n),p:[PK[n][0],hAt(...PK[n]),PK[n][1]],on,x:0,y:0}));
+ /* each project stands on one high point; the pin in front matches the card in front */
+ const pins=[...document.querySelectorAll(".pin")].map((el,i)=>({el,i,p:[PJ[i][0],hAt(...PJ[i]),PJ[i][1]],x:0,y:0,l:0,d:0}));
+ for(const p of pins)p.el.addEventListener("click",()=>{if(p.i==wrap(Math.round(ringAt)))show(p.i);else ringGo(p.i)});
+ let zoom=0,ringY=0,fold=0,hdR=0,hdB=0;
+ /* the ridge in profile: real heights along the straight lines between the six points */
+ const prof=document.querySelector(".prof"),pm=prof.querySelector(".pm"),pds=[...prof.querySelectorAll(".pd")],SG=22,hs=[];
+ for(let i=0;i<NP-1;i++)for(let k=0;k<SG;k++)hs.push(hAt(mix(PJ[i][0],PJ[i+1][0],k/SG),mix(PJ[i][1],PJ[i+1][1],k/SG)));hs.push(hAt(...PJ[NP-1]));
+ const hmn=Math.min(...hs),hmx=Math.max(...hs),pxx=j=>14+472*j/(hs.length-1),pyy=j=>{const j0=Math.min(hs.length-2,Math.floor(j)),v=mix(hs[j0],hs[j0+1],j-j0);return 9+(1-(v-hmn)/(hmx-hmn))*38};
+ prof.querySelector("path").setAttribute("d","M"+hs.map((v,j)=>pxx(j).toFixed(1)+" "+pyy(j).toFixed(1)).join("L"));
+ pds.forEach((c,i)=>{c.setAttribute("cx",pxx(i*SG).toFixed(1));c.setAttribute("cy",pyy(i*SG).toFixed(1))});
+ const mark=()=>{const f=((ringAt%NP)+NP)%NP,j=(f<=NP-1?f:(NP-1)*(NP-f))*SG,ci=wrap(Math.round(ringAt));pm.setAttribute("cx",pxx(j).toFixed(1));pm.setAttribute("cy",pyy(j).toFixed(1));pds.forEach((c,i)=>c.classList.toggle("on",i==ci))};
+ {let d=null;const at=e=>{const r=prof.getBoundingClientRect();return c01(((e.clientX-r.left)/r.width*500-14)/472)*(NP-1)};
+  prof.addEventListener("pointerdown",e=>{if(e.button)return;d={id:e.pointerId,x:e.clientX,on:false};prof.setPointerCapture(e.pointerId)});
+  prof.addEventListener("pointermove",e=>{if(!d||e.pointerId!=d.id)return;if(!d.on&&Math.abs(e.clientX-d.x)>4)d.on=true;if(d.on)ringSet(at(e),true)});
+  const up=e=>{if(!d||e.pointerId!=d.id)return;const o=d;d=null;if(o.on)ringSet(at(e),false);else if(e.type=="pointerup")ringGo(Math.round(at(e)))};
+  prof.addEventListener("pointerup",up);prof.addEventListener("pointercancel",up)}
  const trail=()=>{
   const H=phone()?160:224,Wd=Math.max(16,Math.round(H*w/h));if(tr&&tr.W==Wd&&tr.H==H)return;
   if(tr){tr.t.forEach(x=>gl.deleteTexture(x));tr.f.forEach(x=>gl.deleteFramebuffer(x))}
@@ -380,7 +513,7 @@ async function start(){
    gl.viewport(0,0,Wd,H);gl.clearColor(128/255,128/255,0,1);gl.clear(16384);tr.t.push(t);tr.f.push(b)}
   gl.clearColor(1,1,1,1);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,tr.t[0]);gl.activeTexture(gl.TEXTURE0)};
  const size=()=>{w=cv.clientWidth;h=cv.clientHeight;dpr=Math.min(devicePixelRatio||1,1.6);const Wp=Math.round(w*dpr),Hp=Math.round(h*dpr);if(cv.width!=Wp||cv.height!=Hp){cv.width=Wp;cv.height=Hp}trail();
-  const max=root.scrollHeight-innerHeight;tops=secs.map(s=>Math.min(max,Math.max(0,s.offsetTop+(s.offsetHeight-innerHeight)*(phone()?0:.5))));tops[0]=0;heroB=hero.getBoundingClientRect().bottom+scrollY;edge=phone()?0:document.querySelector(".stop .t").getBoundingClientRect().right/w;if(pos<0)pos=where();wake()};
+  const max=root.scrollHeight-innerHeight;tops=secs.map(s=>Math.min(max,Math.max(0,s.offsetTop+(s.offsetHeight-innerHeight)*(phone()?0:.5))));tops[0]=0;heroB=hero.getBoundingClientRect().bottom+scrollY;edge=0;ringY=ringEl.offsetTop+wsec.offsetTop;if(!phone()){const b=Math.min(.6,Math.max(.26,(ringEl.offsetTop+40-(wsec.offsetHeight-innerHeight)/2)/innerHeight));W[1][6]=.66-b;W[1][2]=Math.min(2.7,Math.max(2,.72/b))}const hd=wsec.querySelector(".t").getBoundingClientRect();hdR=hd.right+26;hdB=hd.bottom+scrollY+34;if(phone()){const b=(hd.top+scrollY-wsec.offsetTop)/innerHeight,d=Math.max(.155,135/innerHeight);hdB=hd.top+scrollY-6;P[1][11]=1-b-.05;P[1][12]=1-b+.09;P[1][6]=.54-2*(d-.155)}if(pos<0)pos=where();wake()};
  const where=()=>{const y=scrollY;let i=0;while(i<tops.length-2&&y>=tops[i+1])i++;return i+c01((y-tops[i])/Math.max(1,tops[i+1]-tops[i]))};
  /* rest at each part with words, fly straight through the one without */
  const view=(V,pos)=>{
@@ -402,7 +535,7 @@ async function start(){
   for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let q=0;q<4;q++)s+=Px[q*4+r]*Vw[c*4+q];M[c*4+r]=s}
   const S=nrm([Math.sin(az*rad)*Math.cos(el*rad),Math.sin(el*rad),Math.cos(az*rad)*Math.cos(el*rad)]);
   gl.viewport(0,0,o.W,o.H);gl.useProgram(A.p);let u=A.u;
-  gl.uniformMatrix4fv(u.M,false,M);gl.uniform1i(u.T,0);gl.uniform1i(u.R,1);gl.uniform1f(u.flatn,map);gl.uniform3fv(u.sun,S);gl.uniform3fv(u.eye,E);gl.uniform3f(u.glow,gr,gg,gb);gl.uniform1f(u.map,map);gl.uniform1f(u.mist,mist);gl.uniform1f(u.time,time);gl.uniform1f(u.tall,tall);gl.uniform1f(u.wipe,o.wipe);gl.uniform1f(u.px,o.px);gl.uniform2f(u.mask,m0,m1);gl.uniform2f(u.res,o.W,o.H);gl.uniform1f(u.side,o.side);gl.uniform1f(u.dis,dis);gl.uniform1f(u.topf,o.topf);gl.uniform2f(u.wdir,.94,-.34);
+  gl.uniformMatrix4fv(u.M,false,M);gl.uniform1i(u.T,0);gl.uniform1i(u.R,1);gl.uniform1f(u.flatn,map);gl.uniform3fv(u.sun,S);gl.uniform3fv(u.eye,E);gl.uniform3f(u.glow,gr,gg,gb);gl.uniform1f(u.map,map);gl.uniform1f(u.mist,mist);gl.uniform1f(u.time,time);gl.uniform1f(u.tall,tall);gl.uniform1f(u.wipe,o.wipe);gl.uniform1f(u.px,o.px);gl.uniform2f(u.mask,m0,m1);gl.uniform2f(u.res,o.W,o.H);gl.uniform1f(u.side,o.side);gl.uniform1f(u.dis,dis);gl.uniform1f(u.topf,o.topf);gl.uniform2f(u.wdir,.94,-.34);gl.uniform3fv(u.spot,o.spot||[0,0,0]);
   gl.clear(16640);gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_INT,0);
   if(dis>.001){
    gl.useProgram(D.p);u=D.u;gl.uniformMatrix4fv(u.M,false,M);gl.uniform1i(u.T,0);gl.uniform1f(u.flatn,map);gl.uniform3fv(u.sun,S);gl.uniform3f(u.glow,gr,gg,gb);gl.uniform1f(u.time,time);gl.uniform1f(u.tall,tall);gl.uniform1f(u.ps,o.px*1.9);gl.uniform2f(u.mask,m0,m1);gl.uniform1f(u.side,o.side);gl.uniform1f(u.dis,dis);gl.uniform2f(u.wdir,.94,-.34);
@@ -421,21 +554,33 @@ async function start(){
   let[tx,tz,Dc,yaw,pit,ox,oy,map,mist,az,el,m0,m1,gr,gg,gb,dis]=k;map=c01(map);dis=Math.max(0,dis);mist=Math.max(0,mist);
   if(edge&&m0>0){const e=Math.max(m0,edge-.02);m1+=e-m0;m0=e}const asp=w/h;if(!phone())Dc*=Math.max(1,1.45/asp);
   const up=ease(c01((intro-.45)/.55));map=Math.max(map,1-up);pit=mix(Math.min(86,pit+34),pit,up);mist*=up;
+  /* in Work the camera stands at the peak of the project in front. Between two projects it flies along the ridge,
+     and the hill folds flat into its map on the way and stands up again at the next peak */
+  const wk=c01(1-Math.abs(pos-1)*3),i0=Math.floor(ringAt),ft=ringAt-i0,fs=ft*ft*(3-2*ft),ia=wrap(i0),ib=wrap(i0+1),fx=mix(PJ[ia][0],PJ[ib][0],fs),fz=mix(PJ[ia][1],PJ[ib][1],fs),yw=mix(YW[ia],YW[ib],fs);
+  fold=Math.sin(Math.PI*ft)**2*wk;
+  tx=mix(tx,fx,wk);tz=mix(tz,fz,wk);yaw=mix(yaw,yw,wk);az=mix(az,yw-78,wk);map=Math.max(map,.92*fold);pit+=24*fold;Dc*=1+.18*fold;
+  if(zoom>.001){const q=PJ[zoomI],e=ease(zoom);tx=mix(tx,q[0],e);tz=mix(tz,q[1],e);Dc=mix(Dc,1.05,e);pit=mix(pit,19,e);ox=mix(ox,0,e);oy=mix(oy,-.1,e);mist=mix(mist,.45,e);map*=1-e;dis*=1-e;m0=mix(m0,-.9,e);m1=mix(m1,-.8,e)}
   yaw+=sx*3-spin;az+=sx*58;el=Math.max(9,el-sy*11);
   const wipe=intro>=1?2:intro/.45*1.3;
-  const M=paint([tx,tz,Dc,yaw,pit,ox,oy,map,mist,az,el,m0,m1,gr,gg,gb,dis],asp,{W:cv.width,H:cv.height,wipe,topf:1,px:dpr*.9,side:phone()?1:0});
+  const M=paint([tx,tz,Dc,yaw,pit,ox,oy,map,mist,az,el,m0,m1,gr,gg,gb,dis],asp,{W:cv.width,H:cv.height,wipe,topf:1,px:dpr*.9,side:phone()?1:0,spot:[fx,fz,wk*(1-fold)*(1-zoom*.6)]});
   hero.style.opacity=note.style.opacity=(1-c01((pos-.16)/.2)).toFixed(3);
   for(const l of labels){const[a,b,c]=l.p,y=b*(1-map),q=[0,1,3].map(r=>M[r]*a+M[4+r]*y+M[8+r]*c+M[12+r]);l.x=Math.round((q[0]/q[2]*.5+.5)*w);l.y=Math.round((.5-q[1]/q[2]*.5)*h);l.el.style.transform=`translate(${l.x}px,${l.y}px)`;l.el.classList.toggle("on",intro>=.9&&l.on.some(s=>Math.abs(pos-s)<.24)&&!(pos<.5&&l.y-74<heroB-scrollY))}
+  root.classList.toggle("pins",intro>=.9&&wk>.72&&zoom<.25);
+  if(wk>.3){const ci=wrap(Math.round(ringAt)),ph=phone();
+   for(const p of pins){const[a,b,c]=p.p,y=b*(1-map),q=[0,1,3].map(r=>M[r]*a+M[4+r]*y+M[8+r]*c+M[12+r]);p.x=Math.round((q[0]/q[2]*.5+.5)*w);p.y=Math.round((.5-q[1]/q[2]*.5)*h)}
+   let px=-1e9,hi=false;
+   for(const p of pins.slice().sort((a,b)=>a.x-b.x)){hi=!ph&&p.x-px<168&&!hi;px=p.x;const l=hi?(h<720?50:74):30;if(p.l!=l){p.l=l;p.el.style.setProperty("--l",l+"px")}const dx=Math.round(Math.min(w-80,Math.max(80,p.x))-p.x);if(p.d!=dx){p.d=dx;p.el.style.setProperty("--dx",dx+"px")}p.el.style.transform=`translate(${p.x}px,${p.y}px)`;p.el.classList.toggle("cur",p.i==ci);p.el.classList.toggle("off",p.x<24||p.x>w-24||p.y<70||!ph&&(p.y>ringY-scrollY+36||p.x<hdR&&p.y<hdB-scrollY)||ph&&p.y>hdB-scrollY)}mark()}
   if(B&&!B.done){const b=ease(c01((intro-.36)/.2));B.terrain(intro<.36?wipe*w:mix(w+24,labels[0].x,b),intro<.36?h*(.62+.045*Math.sin(intro*58)):mix(h*.62,labels[0].y,b),intro>.01&&intro<.97)}
  }
  function tick(now){
   raf=0;const dt=Math.min(.05,(now-(last||now))/1000);last=now;
   const goal=where(),r=still.matches;
   pos=r?Math.round(goal):pos+(goal-pos)*(1-Math.exp(-dt*7));sx+=((r?0:mx)-sx)*(1-Math.exp(-dt*5));sy+=((r?0:my)-sy)*(1-Math.exp(-dt*5));
-  if(intro<1)intro=Math.min(1,intro+dt/3);
+  if(intro<1)intro=Math.min(1,intro+dt/4.8);
   if(r){spin=spinV=0}else if(!(grab&&grab.drag)){spinV+=(-5*Math.sin(spin*rad)/rad-1.5*spinV)*dt;spin+=spinV*dt;if(Math.abs(spinV)<.06&&Math.abs(Math.sin(spin*rad))<.0006&&Math.cos(spin*rad)>0)spin=spinV=0}
+  const zt=openAt>=0?1:0;zoom=r?zt:zoom+(zt-zoom)*(1-Math.exp(-dt*4.5));if(Math.abs(zt-zoom)<.002)zoom=zt;
   const idle=(now-act)/1000,go=r?0:c01((6-idle)/2);time+=dt*go;wet(dt);draw();
-  if(go>0||intro<1||Math.abs(goal-pos)>.0005&&!r||spin||spinV||grab)raf=requestAnimationFrame(tick);else last=0;
+  if(zoom!=zt||go>0||intro<1||Math.abs(goal-pos)>.0005&&!r||spin||spinV||grab)raf=requestAnimationFrame(tick);else last=0;
  }
  const to=(x,y)=>{if(!ptr.has||Math.hypot(x-ptr.x,y-ptr.y)>.4*w){ptr.px=x;ptr.py=y;ptr.has=true}ptr.x=x;ptr.y=y;ptr.moved=true};
  addEventListener("scroll",wake,{passive:true});addEventListener("resize",size);
@@ -454,12 +599,10 @@ async function start(){
  still.addEventListener("change",wake);cv.addEventListener("webglcontextlost",e=>{e.preventDefault();fail()});
  if(document.fonts)await document.fonts.ready;
  size();
- /* a picture of a different part of the ridge for each card */
- {const SW=560,SH=381,at=[[-.31,-.19,-64,1,.86,.86],[.47,.22,-118,1,.93,.80],[.08,.02,30,1,.90,.76],[-.06,.36,-40,.92,.92,.84],[.30,-.30,-150,1,.84,.82],[-.44,.16,60,.96,.90,.90],[.22,.40,-90,1,.90,.78],[-.14,-.40,120,.94,.88,.92]];
-  cv.width=SW;cv.height=SH;cardImgs.forEach((im,i)=>{const s=at[i%at.length];paint([s[0],s[1],.82,0,89,0,0,0,0,s[2],34,-.9,-.8,s[3],s[4],s[5],0],SW/SH,{W:SW,H:SH,wipe:2,topf:0,px:1.3,side:0});im.style.backgroundImage=`url(${cv.toDataURL("image/webp",.86)})`});size()}
+ onRing=onOpen=wake;
  endIntro=()=>{intro=1;wake()};
  begin();draw();
- window.__land={get pos(){return pos},get intro(){return intro},get spin(){return spin}};
+ window.__land={get pos(){return pos},get intro(){return intro},get spin(){return spin},get zoom(){return zoom},get ring(){return ringAt},get fold(){return fold},set:(f,h)=>ringSet(f,h)};
 }
 start().catch(e=>{console.error(e);fail()});
 </script>
