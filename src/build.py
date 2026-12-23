@@ -73,7 +73,7 @@ rp=[];rs=[0]
 for i in range(len(pj)-1):
     g=leg(pj[i],pj[i+1]);rp+=[[round(float(x),4),round(float(y),4)] for x,y in (g if i==0 else g[1:])];rs.append(len(rp)-1)
 print("route",len(rp),rs)
-t=open("../build/template13.html",encoding="utf-8").read()
+t=open("../build/template14.html",encoding="utf-8").read()
 poster=b64(open("poster.webp","rb").read()) if os.path.exists("poster.webp") else ""
 dv=[ord(c) for c in set("राजगडतोरणा१२३४५")]
 R={"F4":font("../fonts/Anek.ttf",410,lat,["kern","liga"]),"F6":font("../fonts/Anek.ttf",560,lat,["kern","liga"]),

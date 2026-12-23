@@ -43,16 +43,20 @@ main>*{min-height:100vh;min-height:100svh;padding:0 var(--x);display:flex;align-
 #top .t{width:min(37rem,100%)}
 #top .t p{font-size:clamp(1.1875rem,1rem + .55vw,1.5rem);line-height:1.42}
 .note{font-size:1rem;line-height:1.45;color:var(--soft);max-width:31rem}
-:root{--kath:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M0 7 6 1l6 6' fill='none' stroke='%23d3c8e0'/%3E%3C/svg%3E")}
-#top::after,.idx::after{content:"";position:absolute;z-index:-1;pointer-events:none;right:max(var(--x),7vw);top:clamp(92px,15vh,150px);width:clamp(190px,21vw,300px);aspect-ratio:1;background:radial-gradient(circle,#cbbfdb 0 1.2px,#0000 1.8px) 0 0/20px 20px,radial-gradient(circle,#bccfe9 0 1.2px,#0000 1.8px) 10px 10px/20px 20px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);-webkit-mask:radial-gradient(closest-side,#000 30%,#0000);mask:radial-gradient(closest-side,#000 30%,#0000);opacity:.75}
-.idx::after{z-index:0;top:104px;width:clamp(170px,17vw,240px)}
-.idx>.note::before,.sheet::before{content:"";display:block;height:7px;background:var(--kath) repeat-x left bottom;border-bottom:1px solid #e3dfea;opacity:.9}
-.idx>.note::before{margin-bottom:14px}
-.sheet::before{position:absolute;left:clamp(28px,4vw,56px);right:clamp(28px,4vw,56px);top:0;border:0;transform:scaleY(-1)}
+:root{--kath:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='15'%3E%3Cg fill='none'%3E%3Cpath d='M0 14.5h32M0 11.5h32' stroke='%23cfc2e2'/%3E%3Cpath d='M1.5 11.5 8 2.5l6.5 9z' fill='%23efe9f7' stroke='%23b7a6d4'/%3E%3Cpath d='M17.5 11.5 24 2.5l6.5 9z' fill='%23e9f1fb' stroke='%239dbbe2'/%3E%3C/g%3E%3Cg fill='%23dfa3b9'%3E%3Ccircle cx='16' cy='4' r='1.3'/%3E%3Ccircle cx='.5' cy='4' r='1.3'/%3E%3Ccircle cx='32' cy='4' r='1.3'/%3E%3C/g%3E%3C/svg%3E")}
+/* a rangoli in thin lines, drawn as the page opens */
+.rang{position:absolute;z-index:-1;pointer-events:none;overflow:visible;right:max(var(--x),6vw);top:clamp(92px,13vh,130px);width:clamp(180px,19vw,280px);aspect-ratio:1;opacity:.85}
+.rang path{fill:none;stroke-width:.85;stroke-linejoin:round;stroke-dasharray:1;animation:draw 3s cubic-bezier(.4,0,.2,1) .5s backwards}
+.rang g{fill:#c39ac0;animation:fade 1s ease 2.4s backwards}
+@keyframes draw{from{stroke-dashoffset:1}}
+.idx .rang{z-index:0;top:112px;width:clamp(190px,20vw,290px)}
+.idx>.note::before,.idx::before,.sheet::before{content:"";display:block;height:15px;background:var(--kath) round left bottom/32px 15px}
+.idx>.note::before{margin-bottom:14px}.idx::before{max-width:46rem;margin-bottom:10px}
+.sheet::before{position:absolute;left:clamp(28px,4vw,56px);right:clamp(28px,4vw,56px);top:0;transform:scaleY(-1)}
 /* the end: a plain index under what is left of the ridge */
 #end{flex-direction:column;align-items:stretch;justify-content:flex-end;padding:0}
 #end::before{content:"";flex:1 0 34svh}
-#end .idx{position:relative;width:auto;padding:96px var(--x) 30px;background:linear-gradient(#fff0,#fff 96px)}
+#top{overflow-x:clip}#end .idx{position:relative;width:auto;padding:96px var(--x) 30px;background:linear-gradient(#fff0,#fff 96px)}
 .idx>*{max-width:46rem}
 .idx h2{font-size:1.5rem;line-height:1.3;letter-spacing:0}
 .idx summary{display:flex;justify-content:space-between;align-items:center;padding:16px 0 8px;list-style:none;cursor:pointer}
@@ -65,7 +69,7 @@ main>*{min-height:100vh;min-height:100svh;padding:0 var(--x);display:flex;align-
 .rows i{color:var(--soft);margin-left:auto;text-align:right}
 .rows button{font:inherit;color:inherit;background:none;border:0;padding:10px 0;margin:-10px 0;text-align:left;cursor:pointer;text-decoration:underline 1px #b8b0c2;text-underline-offset:.22em;transition:color .15s ease}
 .rows button:hover{color:var(--rose);text-decoration-color:var(--rose)}
-.last{padding:16px 0 0}.last .rows{margin-top:8px}.rows a{padding:10px 0;margin:-10px 0}.last .rows a{margin-left:auto}
+.last{padding:16px 0 0}.last .rows{margin-top:8px}.rows a{padding:10px 0;margin:-10px 0;overflow-wrap:anywhere}.last .rows a{margin-left:auto}
 .idx .note{margin-top:34px;font-size:1rem}
 .peak{position:fixed;left:0;top:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .3s ease;white-space:nowrap;will-change:transform}
 .peak.on{opacity:1;transition:opacity .5s ease .1s}
@@ -85,7 +89,7 @@ main>*{min-height:100vh;min-height:100svh;padding:0 var(--x);display:flex;align-
 .words::before{content:"";position:absolute;inset:-44px -90px -30px -110px;z-index:-1;background:radial-gradient(closest-side,rgba(255,255,255,.96) 52%,#fff0)}
 .stop{grid-area:1/1;align-self:end;min-width:0;opacity:0;visibility:hidden;transition:opacity .14s ease,visibility 0s .14s}
 .stop.on{opacity:1;visibility:visible;transition:opacity .2s ease}
-.num{display:block;margin-bottom:10px;font:500 1.5rem/1 AnekD,"Kohinoor Devanagari","Noto Sans Devanagari",sans-serif;color:#bdb3cc}
+.num{display:block;margin:0 0 6px -2px;font:500 clamp(3.25rem,2.2rem + 2.4vw,5rem)/1 AnekD,"Kohinoor Devanagari","Noto Sans Devanagari",sans-serif;color:#cbbde0}
 .stop h3{width:fit-content;font-size:clamp(1.75rem,1.1rem + 1.75vw,2.875rem);line-height:1.08;letter-spacing:-.012em;cursor:pointer;transition:color .15s ease}
 .stop p{margin-top:.55em;max-width:24rem;text-wrap:balance;font-size:clamp(1.0625rem,1rem + .3vw,1.25rem);line-height:1.4;color:var(--soft)}
 .more{display:block;margin-top:4px;padding:10px 0;font:inherit;font-size:1rem;color:var(--ink);background:none;border:0;text-decoration:underline 1px #b8b0c2;text-underline-offset:.22em;transition:color .15s ease,text-decoration-color .15s ease,opacity .2s ease}
@@ -152,7 +156,7 @@ dialog[open]::backdrop{animation:fade .22s ease}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}}
 @keyframes fade{from{opacity:0}}
 @media(max-height:700px){.txt{position:static}}
-@media(max-height:720px) and (min-width:761px){.stop h3{font-size:clamp(1.5rem,1rem + 1.3vw,2.125rem)}.num{display:none}}
+@media(max-height:720px) and (min-width:761px){.stop h3{font-size:clamp(1.5rem,1rem + 1.3vw,2.125rem)}.num{font-size:2.5rem;margin-bottom:2px}#top{padding-top:44px}#top h1{font-size:2.75rem}#top .t p{font-size:1.1875rem}}
 /* agents put the first screen together, then keep working as you move through the page */
 .build #top h1,.build #top .t p,.build nav a,.build #top .note{opacity:0}
 .agents{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden;transition:opacity .3s ease}
@@ -170,7 +174,7 @@ dialog[open]::backdrop{animation:fade .22s ease}
 .t p{font-size:1.125rem}
 .more{margin-top:0;padding:12px 16px 12px 0}
 nav{left:0;padding:16px var(--x) 8px;background:linear-gradient(#fff 62%,#fff0)}
-#top{padding-top:84px}#top::after,.idx::after{display:none}.sheet::before{left:var(--x);right:var(--x)}
+#top{padding-top:84px}.rang{top:auto;right:-64px;bottom:-34px;width:232px}.idx .rang{display:none}.sheet::before{left:var(--x);right:var(--x)}
 #top .t p{font-size:1.1875rem}
 .hold{padding:190px var(--x) 18px;gap:10px}
 #work .t{position:static;width:auto}
@@ -184,14 +188,15 @@ nav{left:0;padding:16px var(--x) 8px;background:linear-gradient(#fff 62%,#fff0)}
 .txt{position:static}
 .txt h2{padding-right:84px}
 .x{margin:0 0 -38px auto}
-#work .t p{display:none}.hold::after{display:none}.deck{flex-direction:column;align-items:stretch;gap:12px}.words{flex:none}.words::before{display:none}.stop{position:relative}.num{position:absolute;right:0;top:4px;margin:0;font-size:1.25rem}.stop h3{font-size:1.625rem;padding-right:1.75rem}.stop p{margin-top:.2em;font-size:1.0625rem;max-width:none}.shots{width:auto;height:clamp(110px,100svh - 540px,200px)}.pic{height:100%;aspect-ratio:auto}.lead{display:none}
+#work .t p{display:none}.hold::after{display:none}.deck{flex-direction:column;align-items:stretch;gap:12px}.words{flex:none}.words::before{display:none}.stop{position:relative}.num{position:absolute;right:0;top:4px;margin:0;font-size:2.5rem}.stop h3{font-size:1.625rem;padding-right:2.5rem}.stop p{margin-top:.2em;font-size:1.0625rem;max-width:none}.shots{width:auto;height:clamp(110px,100svh - 540px,200px)}.pic{height:100%;aspect-ratio:auto}.lead{display:none}
 #end .idx{padding-top:80px}.rows li{padding:10px 0}
 .peak b{font-size:1.25rem}
 }
+@media(max-width:560px){.rang{right:-58px;bottom:108px;width:156px}}
 @media(min-width:561px) and (max-width:760px){.deck{flex-direction:row;align-items:flex-start;gap:24px}.words{flex:1 1 0}.stop{align-self:start}.shots{flex:none;width:min(44%,300px);height:auto}.pic{height:auto;aspect-ratio:560/370}}
 @media(min-height:560px){#work{height:160vh;height:160svh}.hold{position:sticky;top:0;height:100vh;height:100svh}}
 @media(max-width:760px) and (max-height:637px){#work{height:auto}.hold{position:relative;height:auto}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a,.peak,.peak.on,.stop,.stop.on,.stop h3,.lead,.lead.on,.lead.on path,.idx summary::after,.rows button,.ctl button,.pin,.pins .pin,.pin i,.pin span,.more,.x{transition:none}dialog[open] .sheet,dialog[open]::backdrop{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a,.peak,.peak.on,.stop,.stop.on,.stop h3,.lead,.lead.on,.lead.on path,.idx summary::after,.rows button,.ctl button,.pin,.pins .pin,.pin i,.pin span,.more,.x{transition:none}dialog[open] .sheet,dialog[open]::backdrop,.rang *{animation:none}}
 </style>
 </head>
 <body>
@@ -209,6 +214,7 @@ nav{left:0;padding:16px var(--x) 8px;background:linear-gradient(#fff 62%,#fff0)}
 <section id="top">
 <div class="t"><h1>Shaunak Buche</h1><p>Most of what I work on comes back to disability: in classrooms, in research and in student government.</p></div>
 <p class="note">Rajgad and Torna, two hill forts on one ridge in Maharashtra, drawn from real elevation data. <span class="mouse">Move your cursor to see the map under it. Drag the hill to spin it.</span><span class="touch">Tap the hill to spin it.</span></p>
+<svg class="rang" viewBox="0 0 200 200" aria-hidden="true"><path pathLength="8" stroke="#ac96d3" d="M100 90Q86 75.8 100 54Q114 75.8 100 90M107.1 92.9Q107.2 73 132.5 67.5Q127 92.8 107.1 92.9M110 100Q124.2 86 146 100Q124.2 114 110 100M107.1 107.1Q127 107.2 132.5 132.5Q107.2 127 107.1 107.1M100 110Q114 124.2 100 146Q86 124.2 100 110M92.9 107.1Q92.8 127 67.5 132.5Q73 107.2 92.9 107.1M90 100Q75.8 114 54 100Q75.8 86 90 100M92.9 92.9Q73 92.8 67.5 67.5Q92.8 73 92.9 92.9"/><path pathLength="8" stroke="#8db1e2" d="M111.5 72.3Q103.1 49.2 126 37.2Q133.7 61.9 111.5 72.3M127.7 88.5Q138.1 66.3 162.8 74Q150.8 96.9 127.7 88.5M127.7 111.5Q150.8 103.1 162.8 126Q138.1 133.7 127.7 111.5M111.5 127.7Q133.7 138.1 126 162.8Q103.1 150.8 111.5 127.7M88.5 127.7Q96.9 150.8 74 162.8Q66.3 138.1 88.5 127.7M72.3 111.5Q61.9 133.7 37.2 126Q49.2 103.1 72.3 111.5M72.3 88.5Q49.2 96.9 37.2 74Q61.9 66.3 72.3 88.5M88.5 72.3Q66.3 61.9 74 37.2Q96.9 49.2 88.5 72.3"/><path pathLength="1" stroke="#df95b0" d="M100 26Q119.1 3.9 128.3 31.6Q150 25.2 152.3 47.7Q181.5 45.6 168.4 71.7Q188.3 82.4 174 100Q196.1 119.1 168.4 128.3Q174.8 150 152.3 152.3Q154.4 181.5 128.3 168.4Q117.6 188.3 100 174Q80.9 196.1 71.7 168.4Q50 174.8 47.7 152.3Q18.5 154.4 31.6 128.3Q11.7 117.6 26 100Q3.9 80.9 31.6 71.7Q25.2 50 47.7 47.7Q45.6 18.5 71.7 31.6Q82.4 11.7 100 26Z"/><g><circle cx="100" cy="100" r="2.6"/><circle cx="100" cy="67" r="1.5"/><circle cx="123.3" cy="76.7" r="1.5"/><circle cx="133" cy="100" r="1.5"/><circle cx="123.3" cy="123.3" r="1.5"/><circle cx="100" cy="133" r="1.5"/><circle cx="76.7" cy="123.3" r="1.5"/><circle cx="67" cy="100" r="1.5"/><circle cx="76.7" cy="76.7" r="1.5"/><circle cx="121" cy="49.2" r="1.5"/><circle cx="150.8" cy="79" r="1.5"/><circle cx="150.8" cy="121" r="1.5"/><circle cx="121" cy="150.8" r="1.5"/><circle cx="79" cy="150.8" r="1.5"/><circle cx="49.2" cy="121" r="1.5"/><circle cx="49.2" cy="79" r="1.5"/><circle cx="79" cy="49.2" r="1.5"/><circle cx="114.8" cy="25.5" r="1.4"/><circle cx="142.2" cy="36.8" r="1.4"/><circle cx="163.2" cy="57.8" r="1.4"/><circle cx="174.5" cy="85.2" r="1.4"/><circle cx="174.5" cy="114.8" r="1.4"/><circle cx="163.2" cy="142.2" r="1.4"/><circle cx="142.2" cy="163.2" r="1.4"/><circle cx="114.8" cy="174.5" r="1.4"/><circle cx="85.2" cy="174.5" r="1.4"/><circle cx="57.8" cy="163.2" r="1.4"/><circle cx="36.8" cy="142.2" r="1.4"/><circle cx="25.5" cy="114.8" r="1.4"/><circle cx="25.5" cy="85.2" r="1.4"/><circle cx="36.8" cy="57.8" r="1.4"/><circle cx="57.8" cy="36.8" r="1.4"/><circle cx="85.2" cy="25.5" r="1.4"/><circle cx="100" cy="6" r="1.5"/><circle cx="136" cy="13.2" r="1.5"/><circle cx="166.5" cy="33.5" r="1.5"/><circle cx="186.8" cy="64" r="1.5"/><circle cx="194" cy="100" r="1.5"/><circle cx="186.8" cy="136" r="1.5"/><circle cx="166.5" cy="166.5" r="1.5"/><circle cx="136" cy="186.8" r="1.5"/><circle cx="100" cy="194" r="1.5"/><circle cx="64" cy="186.8" r="1.5"/><circle cx="33.5" cy="166.5" r="1.5"/><circle cx="13.2" cy="136" r="1.5"/><circle cx="6" cy="100" r="1.5"/><circle cx="13.2" cy="64" r="1.5"/><circle cx="33.5" cy="33.5" r="1.5"/><circle cx="64" cy="13.2" r="1.5"/></g></svg>
 </section>
 <section id="work"><div class="hold">
 <div class="t"><h2>Work</h2><p>Five projects along one trail over the ridge. Go to the next one and the hill turns to face it.</p></div>
@@ -232,6 +238,7 @@ nav{left:0;padding:16px var(--x) 8px;background:linear-gradient(#fff 62%,#fff0)}
 </div></section>
 <section id="end">
 <div class="idx t">
+<svg class="rang" viewBox="0 0 200 200" aria-hidden="true"><path pathLength="8" stroke="#ac96d3" d="M100 90Q86 75.8 100 54Q114 75.8 100 90M107.1 92.9Q107.2 73 132.5 67.5Q127 92.8 107.1 92.9M110 100Q124.2 86 146 100Q124.2 114 110 100M107.1 107.1Q127 107.2 132.5 132.5Q107.2 127 107.1 107.1M100 110Q114 124.2 100 146Q86 124.2 100 110M92.9 107.1Q92.8 127 67.5 132.5Q73 107.2 92.9 107.1M90 100Q75.8 114 54 100Q75.8 86 90 100M92.9 92.9Q73 92.8 67.5 67.5Q92.8 73 92.9 92.9"/><path pathLength="8" stroke="#8db1e2" d="M111.5 72.3Q103.1 49.2 126 37.2Q133.7 61.9 111.5 72.3M127.7 88.5Q138.1 66.3 162.8 74Q150.8 96.9 127.7 88.5M127.7 111.5Q150.8 103.1 162.8 126Q138.1 133.7 127.7 111.5M111.5 127.7Q133.7 138.1 126 162.8Q103.1 150.8 111.5 127.7M88.5 127.7Q96.9 150.8 74 162.8Q66.3 138.1 88.5 127.7M72.3 111.5Q61.9 133.7 37.2 126Q49.2 103.1 72.3 111.5M72.3 88.5Q49.2 96.9 37.2 74Q61.9 66.3 72.3 88.5M88.5 72.3Q66.3 61.9 74 37.2Q96.9 49.2 88.5 72.3"/><path pathLength="1" stroke="#df95b0" d="M100 26Q119.1 3.9 128.3 31.6Q150 25.2 152.3 47.7Q181.5 45.6 168.4 71.7Q188.3 82.4 174 100Q196.1 119.1 168.4 128.3Q174.8 150 152.3 152.3Q154.4 181.5 128.3 168.4Q117.6 188.3 100 174Q80.9 196.1 71.7 168.4Q50 174.8 47.7 152.3Q18.5 154.4 31.6 128.3Q11.7 117.6 26 100Q3.9 80.9 31.6 71.7Q25.2 50 47.7 47.7Q45.6 18.5 71.7 31.6Q82.4 11.7 100 26Z"/><g><circle cx="100" cy="100" r="2.6"/><circle cx="100" cy="67" r="1.5"/><circle cx="123.3" cy="76.7" r="1.5"/><circle cx="133" cy="100" r="1.5"/><circle cx="123.3" cy="123.3" r="1.5"/><circle cx="100" cy="133" r="1.5"/><circle cx="76.7" cy="123.3" r="1.5"/><circle cx="67" cy="100" r="1.5"/><circle cx="76.7" cy="76.7" r="1.5"/><circle cx="121" cy="49.2" r="1.5"/><circle cx="150.8" cy="79" r="1.5"/><circle cx="150.8" cy="121" r="1.5"/><circle cx="121" cy="150.8" r="1.5"/><circle cx="79" cy="150.8" r="1.5"/><circle cx="49.2" cy="121" r="1.5"/><circle cx="49.2" cy="79" r="1.5"/><circle cx="79" cy="49.2" r="1.5"/><circle cx="114.8" cy="25.5" r="1.4"/><circle cx="142.2" cy="36.8" r="1.4"/><circle cx="163.2" cy="57.8" r="1.4"/><circle cx="174.5" cy="85.2" r="1.4"/><circle cx="174.5" cy="114.8" r="1.4"/><circle cx="163.2" cy="142.2" r="1.4"/><circle cx="142.2" cy="163.2" r="1.4"/><circle cx="114.8" cy="174.5" r="1.4"/><circle cx="85.2" cy="174.5" r="1.4"/><circle cx="57.8" cy="163.2" r="1.4"/><circle cx="36.8" cy="142.2" r="1.4"/><circle cx="25.5" cy="114.8" r="1.4"/><circle cx="25.5" cy="85.2" r="1.4"/><circle cx="36.8" cy="57.8" r="1.4"/><circle cx="57.8" cy="36.8" r="1.4"/><circle cx="85.2" cy="25.5" r="1.4"/><circle cx="100" cy="6" r="1.5"/><circle cx="136" cy="13.2" r="1.5"/><circle cx="166.5" cy="33.5" r="1.5"/><circle cx="186.8" cy="64" r="1.5"/><circle cx="194" cy="100" r="1.5"/><circle cx="186.8" cy="136" r="1.5"/><circle cx="166.5" cy="166.5" r="1.5"/><circle cx="136" cy="186.8" r="1.5"/><circle cx="100" cy="194" r="1.5"/><circle cx="64" cy="186.8" r="1.5"/><circle cx="33.5" cy="166.5" r="1.5"/><circle cx="13.2" cy="136" r="1.5"/><circle cx="6" cy="100" r="1.5"/><circle cx="13.2" cy="64" r="1.5"/><circle cx="33.5" cy="33.5" r="1.5"/><circle cx="64" cy="13.2" r="1.5"/></g></svg>
 <details id="awards" open><summary><h2>Awards</h2></summary>
 <ul class="rows">
 <li><a href="https://conrad.spacecenter.org/2026-awards/">Conrad Challenge</a><i>Power Pitch Award, Health &amp; Nutrition, 2026</i></li>
