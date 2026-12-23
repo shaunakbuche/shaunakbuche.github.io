@@ -13,7 +13,7 @@
 @font-face{font-family:Anek;font-weight:400;src:url(data:font/woff2;base64,{{F4}}) format("woff2")}
 @font-face{font-family:Anek;font-weight:600;src:url(data:font/woff2;base64,{{F6}}) format("woff2")}
 @font-face{font-family:AnekD;font-weight:500;src:url(data:font/woff2;base64,{{FD}}) format("woff2")}
-:root{color-scheme:light;--ink:#1f1c26;--soft:#5f5a69;--rose:#a33f6b;--x:clamp(20px,6vw,104px);--cw:clamp(230px,min(27vw,41svh),440px);--ih:calc(var(--cw)*.66);--ch:calc(var(--ih) + clamp(146px,285px - var(--cw)*.5,190px));--R:calc(var(--cw)*.688 + 58px)}
+:root{color-scheme:light;--ink:#1f1c26;--soft:#5f5a69;--rose:#a33f6b;--x:clamp(20px,6vw,104px);--pw:clamp(230px,min(27vw,42svh),420px)}
 *{box-sizing:border-box}
 ::selection{background:#eadff5;color:var(--ink)}
 html{background:#fff;scroll-behavior:smooth;scrollbar-color:#cfc9d6 transparent}
@@ -30,7 +30,7 @@ a{color:inherit;text-decoration:underline 1px;text-decoration-color:#b8b0c2;text
 nav{position:fixed;z-index:3;top:0;right:0;display:flex;gap:clamp(18px,2.4vw,34px);padding:26px var(--x) 14px 24px}
 nav a{padding:8px 0;text-decoration-color:transparent}
 main{position:relative;z-index:2;cursor:grab}
-.t,.note,.ctl{cursor:auto}
+.t,.note,.ctl,.words{cursor:auto}
 a,button{cursor:pointer}
 .grabbing,.grabbing *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
 [data-gl=off] main{cursor:auto}
@@ -72,26 +72,36 @@ main>*{min-height:100vh;min-height:100svh;padding:0 var(--x);display:flex;align-
 .peak span{position:absolute;left:0;bottom:46px;transform:translateX(-50%);text-align:center;font-size:1rem;line-height:1.25;color:var(--soft)}
 .peak b{display:block;font:500 1.5rem/1.3 AnekD,"Kohinoor Devanagari","Noto Sans Devanagari",sans-serif;color:var(--ink)}
 .peak i{position:absolute;left:-.5px;bottom:6px;width:1px;height:34px;background:#8d85a0}
-/* work: six projects on six high points of the ridge, and the same six as cards on a cylinder */
-#work{position:relative;display:block;padding:0;min-height:0;text-align:center}
-.hold{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;min-height:100vh;min-height:100svh;padding:0 0 calc(3svh + 12px);overflow-x:clip}
-#work .t{position:absolute;left:var(--x);top:clamp(84px,13vh,132px);width:min(17rem,100% - var(--x)*2);text-align:left}
-#work .t p{font-size:1rem;line-height:1.45;color:var(--soft);margin-top:.5em}
-.ring{position:relative;width:100%;height:calc(var(--ch) + 70px);perspective:calc(var(--cw)*4.2);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
-.ring.drag{cursor:grabbing}
-.cyl{position:absolute;left:50%;top:44px;width:0;height:0;list-style:none;transform-style:preserve-3d;transform:translateZ(calc(var(--R)*-1)) rotateX(-9deg)}
-.card{position:absolute;left:calc(var(--cw)/-2);top:0;width:var(--cw);height:var(--ch);transform:rotateY(calc(var(--i)*72deg)) translateZ(var(--R));background:#fff;border:1px solid #e3dfea;border-radius:8px;overflow:hidden;text-align:left}
-.card:nth-child(1){--i:0;--tint:#e3f3ea}.card:nth-child(2){--i:1;--tint:#e1ecf8}.card:nth-child(3){--i:2;--tint:#e6e4f8}.card:nth-child(4){--i:3;--tint:#f3e3f1}.card:nth-child(5){--i:4;--tint:#f9e4e6}.card:nth-child(6){--i:5;--tint:#fbeadf}
-.card>*{transition:opacity .18s ease}
-.ring:not(.drag) .card.front{cursor:pointer}
-.pic{display:block;width:100%;height:var(--ih);object-fit:cover;background:var(--tint);border-bottom:1px solid #eeebf2;-webkit-user-drag:none}
-.card h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:13px 16px 0}
-.num{flex:none;font:500 1em/1 AnekD,"Kohinoor Devanagari","Noto Sans Devanagari",sans-serif;color:#bdb3cc}
-.card p{padding:2px 16px 0;font-size:1rem;line-height:1.4;color:var(--soft)}
-.more{position:absolute;left:16px;bottom:9px;font:inherit;font-size:1rem;color:var(--ink);background:none;border:0;padding:6px 0;text-decoration:underline 1px #b8b0c2;text-underline-offset:.22em;transition:color .15s ease,text-decoration-color .15s ease}
-.card.away>*{opacity:0}
+/* work: five projects along one trail. One shows at a time: its words on the left, a picture on the right, the hill between them */
+#work{position:relative;display:block;padding:0;min-height:0}
+.hold{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(10px,2.2svh,22px);min-height:100vh;min-height:100svh;padding:0 var(--x) calc(3svh + 12px);overflow-x:clip}
+/* low mist under the hill, so the words and the picture stand on plain white */
+.hold::after{content:"";position:absolute;left:0;right:0;bottom:0;z-index:-1;height:min(56svh,520px);pointer-events:none;background:linear-gradient(#fff0,rgba(255,255,255,.9) 60%,#fff)}
+#work .t{position:absolute;left:var(--x);top:clamp(84px,13vh,132px);width:min(17rem,100% - var(--x)*2)}
+#work .t h2{font-size:1.5rem;line-height:1.3;letter-spacing:0}
+#work .t p{font-size:1rem;line-height:1.45;color:var(--soft);margin-top:.3em}
+.deck{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;border-radius:4px}
+.words{position:relative;display:grid;flex:0 1 32rem;min-width:0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.words::before{content:"";position:absolute;inset:-44px -90px -30px -110px;z-index:-1;background:radial-gradient(closest-side,rgba(255,255,255,.96) 52%,#fff0)}
+.stop{grid-area:1/1;align-self:end;min-width:0;opacity:0;visibility:hidden;transition:opacity .14s ease,visibility 0s .14s}
+.stop.on{opacity:1;visibility:visible;transition:opacity .2s ease}
+.num{display:block;margin-bottom:10px;font:500 1.5rem/1 AnekD,"Kohinoor Devanagari","Noto Sans Devanagari",sans-serif;color:#bdb3cc}
+.stop h3{width:fit-content;font-size:clamp(1.75rem,1.1rem + 1.75vw,2.875rem);line-height:1.08;letter-spacing:-.012em;cursor:pointer;transition:color .15s ease}
+.stop p{margin-top:.55em;max-width:24rem;text-wrap:balance;font-size:clamp(1.0625rem,1rem + .3vw,1.25rem);line-height:1.4;color:var(--soft)}
+.more{display:block;margin-top:4px;padding:10px 0;font:inherit;font-size:1rem;color:var(--ink);background:none;border:0;text-decoration:underline 1px #b8b0c2;text-underline-offset:.22em;transition:color .15s ease,text-decoration-color .15s ease,opacity .2s ease}
+.shots{display:grid;grid-template-rows:minmax(0,1fr);flex:none;width:var(--pw);cursor:pointer;touch-action:pan-y}
+.pic{grid-area:1/1;display:block;width:100%;height:auto;min-height:0;aspect-ratio:560/370;object-fit:cover;border:1px solid #e3dfea;border-radius:6px;background:#f4f2f7;visibility:hidden;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.pic.on,.pic.was{visibility:visible}
+.pic.on{z-index:1}
+.raw .stop.on,.raw .pic.on,.idx .raw{opacity:0}
+/* a thin line from the stop on the hill to its picture */
+.lead{position:fixed;left:0;top:0;z-index:3;width:100%;height:100%;pointer-events:none;overflow:visible;opacity:0;transition:opacity .15s ease}
+.lead path{fill:none;stroke:#8d85a0;stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1}
+.lead circle{fill:#8d85a0}
+.lead.on{opacity:1;transition:opacity .3s ease .2s}
+.lead.on path{stroke-dashoffset:0;transition:stroke-dashoffset .5s cubic-bezier(.23,1,.32,1) .2s}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.ctl{display:flex;justify-content:center;align-items:center;gap:20px;font-size:1rem;padding:2px 24px;border:1px solid #e3dfea;border-radius:999px;background:rgba(255,255,255,.94)}
+.ctl{align-self:center;display:flex;justify-content:center;align-items:center;gap:20px;font-size:1rem;padding:2px 24px;border:1px solid #e3dfea;border-radius:999px;background:rgba(255,255,255,.94)}
 #work .t::before{content:"";position:absolute;inset:-46px -80px -56px -110px;z-index:-1;background:radial-gradient(closest-side,rgba(255,255,255,.97) 50%,#fff0)}
 /* the ridge in profile, through the six high points: drag along it to travel */
 .prof{display:block;width:min(480px,44vw);height:auto;overflow:visible;cursor:ew-resize;touch-action:pan-y}
@@ -142,8 +152,8 @@ dialog[open]::backdrop{animation:fade .22s ease}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}}
 @keyframes fade{from{opacity:0}}
 @media(max-height:700px){.txt{position:static}}
-@media(max-height:720px) and (min-width:761px){:root{--ch:calc(var(--ih) + 108px)}.card p{display:none}}
-/* opening: agents put the page together */
+@media(max-height:720px) and (min-width:761px){.stop h3{font-size:clamp(1.5rem,1rem + 1.3vw,2.125rem)}.num{display:none}}
+/* agents put the first screen together, then keep working as you move through the page */
 .build #top h1,.build #top .t p,.build nav a,.build #top .note{opacity:0}
 .agents{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden;transition:opacity .3s ease}
 .agents.out{opacity:0}
@@ -154,17 +164,16 @@ dialog[open]::backdrop{animation:fade .22s ease}
 .agent span{position:absolute;left:15px;top:17px;padding:1px 9px 0;border-radius:4px 11px 11px 11px;background:var(--c);font-size:.875rem;line-height:1.55;white-space:nowrap}
 .frame{position:absolute;border:1px dashed #a6a1cf;border-radius:3px;opacity:0;transition:opacity .25s ease}
 .caret{position:absolute;left:0;top:0;width:2px;background:var(--rose);opacity:0}
-@media(hover:hover) and (pointer:fine){a:hover,.ctl button:hover,.more:hover,.ring:not(.drag) .card.front:hover .more{color:var(--rose);text-decoration-color:var(--rose)}.pin:hover,.pager button:hover b,.x:hover{color:var(--rose)}.x:hover{border-color:var(--rose)}.touch{display:none}}
+@media(hover:hover) and (pointer:fine){a:hover,.ctl button:hover,.more:hover,.stop h3:hover{color:var(--rose);text-decoration-color:var(--rose)}.pin:hover,.pager button:hover b,.x:hover{color:var(--rose)}.x:hover{border-color:var(--rose)}.touch{display:none}}
 @media not all and (hover:hover) and (pointer:fine){.mouse{display:none}}
 @media(max-width:760px){
-:root{--cw:262px;--ih:172px;--ch:334px;--R:212px}
 .t p{font-size:1.125rem}
-.card h3{padding:12px 14px 0}.card p{padding:2px 14px 0}.more{left:14px;bottom:1px;padding:12px 16px 12px 0}
+.more{margin-top:0;padding:12px 16px 12px 0}
 nav{left:0;padding:16px var(--x) 8px;background:linear-gradient(#fff 62%,#fff0)}
 #top{padding-top:84px}#top::after,.idx::after{display:none}.sheet::before{left:var(--x);right:var(--x)}
 #top .t p{font-size:1.1875rem}
-.hold{justify-content:flex-start;padding:clamp(200px,100svh - 446px,39svh) 0 0;gap:10px}
-#work .t{position:static;align-self:stretch;width:auto;padding:0 var(--x)}
+.hold{padding:190px var(--x) 18px;gap:10px}
+#work .t{position:static;width:auto}
 .pin span{display:none;padding:10px 12px}.pin.cur span{display:block}
 .pin::after{content:"";position:absolute;left:-22px;top:-22px;width:44px;height:44px}
 .ctl{gap:10px;padding:0 14px}
@@ -175,14 +184,14 @@ nav{left:0;padding:16px var(--x) 8px;background:linear-gradient(#fff 62%,#fff0)}
 .txt{position:static}
 .txt h2{padding-right:84px}
 .x{margin:0 0 -38px auto}
-.ring{perspective:900px;height:calc(var(--ch) + 36px)}.cyl{top:-14px}#work .t p{display:none}
+#work .t p{display:none}.hold::after{display:none}.deck{flex-direction:column;align-items:stretch;gap:12px}.words{flex:none}.words::before{display:none}.stop{position:relative}.num{position:absolute;right:0;top:4px;margin:0;font-size:1.25rem}.stop h3{font-size:1.625rem;padding-right:1.75rem}.stop p{margin-top:.2em;font-size:1.0625rem;max-width:none}.shots{width:auto;height:clamp(110px,100svh - 540px,200px)}.pic{height:100%;aspect-ratio:auto}.lead{display:none}
 #end .idx{padding-top:80px}.rows li{padding:10px 0}
 .peak b{font-size:1.25rem}
 }
-@media(max-width:760px) and (max-height:740px){:root{--ih:140px;--ch:302px}}
+@media(min-width:561px) and (max-width:760px){.deck{flex-direction:row;align-items:flex-start;gap:24px}.words{flex:1 1 0}.stop{align-self:start}.shots{flex:none;width:min(44%,300px);height:auto}.pic{height:auto;aspect-ratio:560/370}}
 @media(min-height:560px){#work{height:160vh;height:160svh}.hold{position:sticky;top:0;height:100vh;height:100svh}}
 @media(max-width:760px) and (max-height:637px){#work{height:auto}.hold{position:relative;height:auto}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a,.peak,.peak.on,.card>*,.idx summary::after,.rows button,.ctl button,.pin,.pins .pin,.pin i,.pin span,.more,.x{transition:none}dialog[open] .sheet,dialog[open]::backdrop{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a,.peak,.peak.on,.stop,.stop.on,.stop h3,.lead,.lead.on,.lead.on path,.idx summary::after,.rows button,.ctl button,.pin,.pins .pin,.pin i,.pin span,.more,.x{transition:none}dialog[open] .sheet,dialog[open]::backdrop{animation:none}}
 </style>
 </head>
 <body>
@@ -195,20 +204,30 @@ nav{left:0;padding:16px var(--x) 8px;background:linear-gradient(#fff 62%,#fff0)}
 <button type="button" class="pin"><i></i><span><b>Vigil</b><small>{{E2}}</small></span></button>
 <button type="button" class="pin"><i></i><span><b>ASCEND</b><small>{{E3}}</small></span></button>
 <button type="button" class="pin"><i></i><span><b>Student council</b><small>{{E4}}</small></span></button>
+<svg class="lead" aria-hidden="true"><path pathLength="1"/><circle r="2.5"/></svg>
 <main>
 <section id="top">
 <div class="t"><h1>Shaunak Buche</h1><p>Most of what I work on comes back to disability: in classrooms, in research and in student government.</p></div>
 <p class="note">Rajgad and Torna, two hill forts on one ridge in Maharashtra, drawn from real elevation data. <span class="mouse">Move your cursor to see the map under it. Drag the hill to spin it.</span><span class="touch">Tap the hill to spin it.</span></p>
 </section>
 <section id="work"><div class="hold">
-<div class="t"><h2>Work</h2><p>Five projects along one trail over the ridge. Turn the cards and the hill turns with them.</p></div>
-<div class="ring" role="group" aria-roledescription="carousel" aria-label="Projects" tabindex="0"><ul class="cyl">
-<li class="card"><img class="pic" src="data:image/webp;base64,{{T:belong}}" width="560" height="370" alt="" draggable="false"><h3>Harvard belonging study<span class="num" lang="mr" aria-hidden="true">१</span></h3><p>Where kids feel welcome at school, drawn on a map.</p><button type="button" class="more">Read more<span class="vh"> about Harvard belonging study</span></button></li>
-<li class="card"><img class="pic" src="data:image/webp;base64,{{T:fang}}" width="560" height="370" alt="" draggable="false"><h3>FANG<span class="num" lang="mr" aria-hidden="true">२</span></h3><p>A pilot’s fuel cup that also checks for microbes.</p><button type="button" class="more">Read more<span class="vh"> about FANG</span></button></li>
-<li class="card"><img class="pic" src="data:image/webp;base64,{{T:vigil}}" width="560" height="370" alt="" draggable="false"><h3>Vigil<span class="num" lang="mr" aria-hidden="true">३</span></h3><p>A headband that watches a patient’s vital signs.</p><button type="button" class="more">Read more<span class="vh"> about Vigil</span></button></li>
-<li class="card"><img class="pic" src="data:image/webp;base64,{{T:ascend}}" width="560" height="370" alt="" draggable="false"><h3>ASCEND<span class="num" lang="mr" aria-hidden="true">४</span></h3><p>Free lessons about disability for anyone who wants them.</p><button type="button" class="more">Read more<span class="vh"> about ASCEND</span></button></li>
-<li class="card"><img class="pic" src="data:image/webp;base64,{{T:nasc}}" width="560" height="370" alt="" draggable="false"><h3>NASC VP of Advocacy<span class="num" lang="mr" aria-hidden="true">५</span></h3><p>Bringing digital safety and inclusion to student councils.</p><button type="button" class="more">Read more<span class="vh"> about NASC VP of Advocacy</span></button></li>
-</ul></div>
+<div class="t"><h2>Work</h2><p>Five projects along one trail over the ridge. Go to the next one and the hill turns to face it.</p></div>
+<div class="deck" role="group" aria-roledescription="carousel" aria-label="Projects" tabindex="0">
+<div class="words">
+<article class="stop on"><span class="num" lang="mr" aria-hidden="true">१</span><h3>Harvard belonging study</h3><p>Where kids feel welcome at school, drawn on a map.</p><button type="button" class="more">Read more<span class="vh"> about Harvard belonging study</span></button></article>
+<article class="stop"><span class="num" lang="mr" aria-hidden="true">२</span><h3>FANG</h3><p>A pilot’s fuel cup that also checks for microbes.</p><button type="button" class="more">Read more<span class="vh"> about FANG</span></button></article>
+<article class="stop"><span class="num" lang="mr" aria-hidden="true">३</span><h3>Vigil</h3><p>A headband that watches a patient’s vital signs.</p><button type="button" class="more">Read more<span class="vh"> about Vigil</span></button></article>
+<article class="stop"><span class="num" lang="mr" aria-hidden="true">४</span><h3>ASCEND</h3><p>Free lessons about disability for anyone who wants them.</p><button type="button" class="more">Read more<span class="vh"> about ASCEND</span></button></article>
+<article class="stop"><span class="num" lang="mr" aria-hidden="true">५</span><h3>NASC VP of Advocacy</h3><p>Bringing digital safety and inclusion to student councils.</p><button type="button" class="more">Read more<span class="vh"> about NASC VP of Advocacy</span></button></article>
+</div>
+<div class="shots">
+<img class="pic on" src="data:image/webp;base64,{{T:belong}}" width="560" height="370" alt="" draggable="false">
+<img class="pic" src="data:image/webp;base64,{{T:fang}}" width="560" height="370" alt="" draggable="false">
+<img class="pic" src="data:image/webp;base64,{{T:vigil}}" width="560" height="370" alt="" draggable="false">
+<img class="pic" src="data:image/webp;base64,{{T:ascend}}" width="560" height="370" alt="" draggable="false">
+<img class="pic" src="data:image/webp;base64,{{T:nasc}}" width="560" height="370" alt="" draggable="false">
+</div>
+</div>
 <div class="ctl"><button type="button" data-d="-1">Previous</button><svg class="prof" viewBox="0 0 500 56" aria-hidden="true"><path d="M14 40H486"/><circle class="pd" r="3.5" cx="14.0" cy="40"/><circle class="pd" r="3.5" cx="108.4" cy="40"/><circle class="pd" r="3.5" cx="202.8" cy="40"/><circle class="pd" r="3.5" cx="297.2" cy="40"/><circle class="pd" r="3.5" cx="391.6" cy="40"/><circle class="pm" r="5.5" cx="14" cy="40"/></svg><button type="button" data-d="1">Next</button></div>
 </div></section>
 <section id="end">
@@ -283,6 +302,7 @@ const W=[
 /* the projects sit along one trail over the ridge, and the trail keeps to the high ground between them */
 const RT={{ROUTE}},RC=[0];for(let i=1;i<RT.p.length;i++)RC.push(RC[i-1]+Math.hypot(RT.p[i][0]-RT.p[i-1][0],RT.p[i][1]-RT.p[i-1][1]));
 const RL=RC[RC.length-1],RS=RT.s.map(i=>RC[i]/RL),Y0=44;
+const stopAt=f=>{const i=Math.floor(f),t=f-i;return routeAt(mix(RS[wrap(i)],RS[wrap(i+1)],t*t*(3-2*t)))};
 const routeAt=u=>{const d=Math.min(1,Math.max(0,u))*RL;let i=1;while(i<RC.length-1&&RC[i]<d)i++;const t=(d-RC[i-1])/Math.max(1e-9,RC[i]-RC[i-1]),a=RT.p[i-1],b=RT.p[i];return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]};
 const P=[
  [ .09, .03, 4.4, 8,  25,  .00,-.22, 0, .60,  -64, 30, -.9,-.8, 1.0,.865,.80, 0],
@@ -295,7 +315,7 @@ const VS=`#version 300 es
 precision highp float;in vec2 g;uniform mat4 M;uniform sampler2D T;uniform float flatn;out vec3 w;
 void main(){float h=textureLod(T,g*.5+.5,0.).r;w=vec3(g.x,h,g.y);gl_Position=M*vec4(g.x,h*(1.-flatn),g.y,1.);}`;
 const FS=`#version 300 es
-precision highp float;in vec3 w;out vec4 o;uniform sampler2D T,R,L;uniform vec3 sun,eye,glow,spot;uniform vec2 walk;uniform float map,mist,time,tall,wipe,px,side,dis,topf;uniform vec2 mask,res,wdir;
+precision highp float;in vec3 w;out vec4 o;uniform sampler2D T,R;uniform vec3 sun,eye,glow,spot;uniform float map,mist,time,tall,wipe,px,side,dis,topf;uniform vec2 mask,res,wdir;
 ${NOISE}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*ns(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
 float line(float v,float wd){float f=fwidth(v);return (1.-smoothstep(wd*.5,wd*.5+1.,abs(fract(v-.5)-.5)/f))*(1.-smoothstep(.22,.55,f));}
@@ -335,11 +355,7 @@ void main(){
  float top=mist*.62;
  float cl=smoothstep(top+.13,top-.22,e+(f-.5)*.62)*(1.-mp);
  c=mix(c,vec3(1.),cl*min(1.,mist*2.2));
- /* the trail, lying on the ground: rose where it has been walked, dashed where it is still ahead, and a dot for where you are */
- vec2 tl=texture(L,uv).rg;float tf=fwidth(tl.r)+1e-5,tw=.0015+tf*1.3;
- float been=1.-smoothstep(walk.x-.003,walk.x+.003,tl.g),dq=fract(tl.g*${(RL/.016).toFixed(1)}),dsh=smoothstep(0.,.1,dq)*(1.-smoothstep(.5,.6,dq));
- c=mix(c,vec3(1.),(1.-smoothstep(tw*1.8-tf,tw*1.8+tf*2.,tl.r))*walk.y*.38);
- c=mix(c,mix(vec3(.37,.34,.46),vec3(.66,.2,.37),been),(1.-smoothstep(tw-tf,tw+tf,tl.r))*walk.y*mix(.9*dsh,1.,been));
+ /* a dot for where you are on the trail */
  float hr=length(w.xz-spot.xy),hf=fwidth(hr)+1e-5;
  c=mix(c,vec3(1.),(1.-smoothstep(.011-hf,.011+hf,hr))*spot.z);c=mix(c,vec3(.66,.2,.37),(1.-smoothstep(.007-hf,.007+hf,hr))*spot.z);
  float r=length(w.xz*vec2(1.,1.04))+(f-.5)*.22*(1.-map);
@@ -374,7 +390,22 @@ void main(){
  col=vec4(c,a);gl_PointSize=ps*(.8+1.5*h1)*(1.-.4*L);}`;
 const PF=`#version 300 es
 precision highp float;in vec4 col;out vec4 o;void main(){float r=length(gl_PointCoord-.5);o=vec4(col.rgb,col.a*(1.-smoothstep(.22,.5,r)));}`;
-/* the trail itself: a small field that smears and fades */
+/* the trail: a ribbon of even width, rose where it has been walked and dashed where it is still ahead */
+const TV=`#version 300 es
+precision highp float;layout(location=0) in vec3 a;layout(location=1) in vec3 pa;layout(location=2) in vec3 pb;layout(location=3) in vec2 su;layout(location=4) in float vis;
+uniform mat4 M;uniform vec2 res;uniform float wd,flatn;out vec3 q;out vec3 wp;
+void main(){vec3 k=vec3(1.,1.-flatn,1.);vec4 c=M*vec4(a*k,1.),c0=M*vec4(pa*k,1.),c1=M*vec4(pb*k,1.);
+ vec2 d=(c1.xy/c1.w-c0.xy/c0.w)*res;float l=length(d);d=l>1e-4?d/l:vec2(1.,0.);
+ c.xy+=vec2(-d.y,d.x)*su.x*wd/res*2.*c.w;gl_Position=c;q=vec3(su.x*wd,su.y,vis);wp=a;}`;
+const TF=`#version 300 es
+precision highp float;in vec3 q;in vec3 wp;out vec4 o;uniform vec2 walk,res,mask;uniform vec3 spot;uniform float wd,dash,side;
+void main(){
+ float d=abs(q.x),core=wd*.4,been=1.-smoothstep(walk.x-.003,walk.x+.003,q.y),dq=fract(q.y*dash),dsh=smoothstep(0.,.1,dq)*(1.-smoothstep(.5,.6,dq));
+ float ink=(1.-smoothstep(core-.8,core+.8,d))*mix(.9*dsh,1.,been),cas=(1.-smoothstep(wd*.55,wd,d))*.55;
+ vec2 sc=gl_FragCoord.xy/res;
+ float al=mix(cas,1.,ink)*walk.y*q.z*(1.-smoothstep(.62,.95,length(wp.xz*vec2(1.,1.04))))*smoothstep(.012,.016,length(wp.xz-spot.xy))*smoothstep(mask.x,mask.y,side>.5?sc.y:sc.x);
+ o=vec4(mix(vec3(1.),mix(vec3(.37,.34,.46),vec3(.66,.2,.37),been),ink),al);}`;
+/* the cursor's trail: a small field that smears and fades */
 const QV=`#version 300 es
 void main(){gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0.,1.);}`;
 const QF=`#version 300 es
@@ -400,12 +431,12 @@ async function data(){
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=(y*N+x)*4,gx=(at(x+1,y)-at(x-1,y))*d,gz=(at(x,y+1)-at(x,y-1))*d,l=1/Math.hypot(gx,1,gz);
   const u=Math.min(K-1.001,x/2),v=Math.min(K-1.001,y/2),i0=u|0,j0=v|0,f=u-i0,g=v-j0,p=j0*K+i0;
   o[i]=h[y*N+x];o[i+1]=-gx*l;o[i+2]=-gz*l;o[i+3]=(ao[p]*(1-f)+ao[p+1]*f)*(1-g)+(ao[p+K]*(1-f)+ao[p+K+1]*f)*g}
- return{o,hAt:(x,z)=>at(Math.round((x+1)/2*N-.5),Math.round((z+1)/2*N-.5))};
+ return{o,hAt:(x,z)=>at(Math.round((x+1)/2*N-.5),Math.round((z+1)/2*N-.5)),hB:(x,z)=>{const u=Math.min(N-1,Math.max(0,(x+1)/2*N-.5)),v=Math.min(N-1,Math.max(0,(z+1)/2*N-.5)),i=Math.min(N-2,u|0),j=Math.min(N-2,v|0),f=u-i,g=v-j,p=j*N+i;return(h[p]*(1-f)+h[p+1]*f)*(1-g)+(h[p+N]*(1-f)+h[p+N+1]*f)*g}};
 }
 
 /* a project opens as a sheet with the longer story and its pictures */
 const dlg=document.getElementById("pj"),arts=[...dlg.querySelectorAll("article")],NP=arts.length,wrap=i=>((i%NP)+NP)%NP,pager=[...dlg.querySelectorAll(".pager button")];
-let opener=null,ringAt=0,onRing=null,ringGo=null,ringSet=null,openAt=-1,zoomI=0,onOpen=null,pushed=false;
+let opener=null,ringAt=0,onRing=null,onStop=null,ringGo=null,ringSet=null,openAt=-1,zoomI=0,onOpen=null,pushed=false;
 const hashAt=()=>arts.findIndex(a=>"#"+a.id==location.hash);
 function show(i,hist=true){
  i=wrap(i);arts.forEach((a,k)=>a.hidden=k!=i);dlg.setAttribute("aria-labelledby","pj-t"+i);
@@ -417,38 +448,34 @@ dlg.addEventListener("close",()=>{openAt=-1;onOpen&&onOpen();const back=opener||
 dlg.addEventListener("click",e=>{const b=e.target.closest(".pager button");if(b)show(openAt+ +b.dataset.go);else if(e.target==dlg||e.target.closest("[data-close]"))dlg.close()});
 dlg.addEventListener("keydown",e=>{if((e.key=="ArrowRight"||e.key=="ArrowLeft")&&!e.metaKey&&!e.altKey&&!e.ctrlKey){e.preventDefault();show(openAt+(e.key=="ArrowRight"?1:-1))}});
 addEventListener("popstate",()=>{const i=hashAt();if(i>=0){pushed=true;show(i,false)}else if(dlg.open){pushed=false;dlg.close()}});
-/* work: the cylinder of cards. Drag or flick it, it keeps its momentum and settles on a card. The card in front opens */
+/* work: one project at a time. Step, swipe or use the arrow keys, and the walk along the trail follows */
+const deckEl=document.querySelector(".deck"),stopEls=[...deckEl.querySelectorAll(".stop")],picEls=[...deckEl.querySelectorAll(".pic")];
 {
- const ring=document.querySelector(".ring"),cyl=ring.firstElementChild,cards=[...cyl.children],n=cards.length,step=360/n;
- let a=0,v=0,seek=null,dr=null,rf=0,lt=0,sup=false,held=false;
- const cur=()=>Math.round(-a/step),aim=()=>seek!=null?Math.round(-seek/step):cur(),near=(i,f)=>f+((((i-f)%n)+n+n/2)%n-n/2);
- const put=()=>{cyl.style.transform=`translateZ(calc(var(--R)*-1)) rotateX(-9deg) rotateY(${a.toFixed(2)}deg)`;const f=((cur()%n)+n)%n;cards.forEach((c,i)=>{c.classList.toggle("away",Math.cos((i*step+a)*rad)<0);c.classList.toggle("front",i==f)});ringAt=-a/step;onRing&&onRing()};
+ const n=stopEls.length;
+ let a=0,v=0,seek=null,dr=null,rf=0,lt=0,sup=false,held=false,at=-1;
+ const cur=()=>Math.round(a),aim=()=>seek!=null?Math.round(seek):cur(),near=(i,f)=>f+((((i-f)%n)+n+n/2)%n-n/2);
+ const put=()=>{const f=wrap(cur());if(f!=at){const was=at;at=f;stopEls.forEach((s,i)=>s.classList.toggle("on",i==f));picEls.forEach((p,i)=>{p.classList.toggle("was",i==was);p.classList.toggle("on",i==f)});onStop&&onStop(f,!!(dr||held))}ringAt=a;onRing&&onRing()};
  const kick=()=>{if(!rf)rf=requestAnimationFrame(run)};
  function run(now){
   rf=0;const dt=Math.min(.05,(now-(lt||now))/1000);lt=now;
-  if(!dr&&!held){
-   if(seek!=null){v+=(-90*(a-seek)-19*v)*dt;a+=v*dt;if(Math.abs(a-seek)<.05&&Math.abs(v)<2){a=seek;v=0;seek=null}}
-   else{v+=(-40*step/TAU*Math.sin(TAU*a/step)-4.5*v)*dt;a+=v*dt;if(Math.abs(v)<1&&Math.abs(Math.sin(Math.PI*a/step))<.004&&Math.cos(TAU*a/step)>0){a=Math.round(a/step)*step;v=0}}
-  }
-  put();if(!held&&(dr||seek!=null||v||Math.abs(Math.sin(Math.PI*a/step))>.004))kick();else lt=0;
+  if(!dr&&!held){if(seek==null)seek=Math.round(a);v+=(-90*(a-seek)-19*v)*dt;a+=v*dt;if(Math.abs(a-seek)<.0005&&Math.abs(v)<.02){a=seek;v=0;seek=null}}
+  put();if(!held&&(dr||seek!=null||v))kick();else lt=0;
  }
- const go=i=>{seek=-i*step;if(still.matches){a=seek;v=0;seek=null;put()}else kick()};
- ringSet=(f,hold)=>{const c=-a/step;a=-(c+((((f-c)%n)+n+n/2)%n-n/2))*step;v=0;seek=null;held=hold;put();if(!hold)kick()};
- ringGo=i=>{const f=aim(),t=near(i,f);if(t!=f||Math.abs(a+t*step)>.5)go(t)};
- ring.addEventListener("pointerdown",e=>{if(e.button)return;dr={id:e.pointerId,x:e.clientX,a0:a,lt:performance.now(),v:0,on:false};sup=false});
- ring.addEventListener("pointermove",e=>{
+ const go=i=>{seek=i;if(still.matches){a=seek;v=0;seek=null;put()}else kick()};
+ ringSet=(f,hold)=>{a+=(((f-a)%n)+n+n/2)%n-n/2;v=0;seek=null;held=hold;put();if(!hold)kick()};
+ ringGo=i=>{const f=aim(),t=near(i,f);if(t!=f||Math.abs(a-t)>.004)go(t)};
+ deckEl.addEventListener("pointerdown",e=>{if(e.button||e.target.closest("button")||!e.target.closest(".words,.shots"))return;dr={id:e.pointerId,x:e.clientX,a0:a,lt:performance.now(),v:0,on:false,W:Math.max(240,Math.min(520,deckEl.clientWidth*.4))};sup=false});
+ deckEl.addEventListener("pointermove",e=>{
   if(!dr||e.pointerId!=dr.id)return;const dx=e.clientX-dr.x;
-  if(!dr.on&&Math.abs(dx)>6){dr.on=sup=true;seek=null;ring.setPointerCapture(e.pointerId);ring.classList.add("drag")}
-  if(dr.on){const now=performance.now(),na=dr.a0+dx*.26;dr.v=mix(dr.v,(na-a)/Math.max(1,now-dr.lt)*1000,.6);a=na;dr.lt=now;v=0;kick()}});
- const end=e=>{if(!dr||e.pointerId!=dr.id)return;const d=dr;dr=null;ring.classList.remove("drag");if(d.on){v=still.matches||performance.now()-d.lt>120?0:Math.max(-1400,Math.min(1400,d.v));kick()}};
- ring.addEventListener("pointerup",end);ring.addEventListener("pointercancel",end);
- ring.addEventListener("dragstart",e=>e.preventDefault());
- ring.addEventListener("click",e=>{
+  if(!dr.on&&Math.abs(dx)>6){dr.on=sup=true;seek=null;deckEl.setPointerCapture(e.pointerId)}
+  if(dr.on){const now=performance.now(),na=dr.a0-Math.max(-1,Math.min(1,dx/dr.W));dr.v=mix(dr.v,(na-a)/Math.max(1,now-dr.lt)*1000,.6);a=na;dr.lt=now;v=0;kick()}});
+ const end=e=>{if(!dr||e.pointerId!=dr.id)return;const d=dr;dr=null;if(d.on){v=still.matches||performance.now()-d.lt>120?0:Math.max(-6,Math.min(6,d.v));seek=Math.max(Math.round(d.a0)-1,Math.min(Math.round(d.a0)+1,Math.round(a+Math.max(-.6,Math.min(.6,v*.18)))));kick()}};
+ deckEl.addEventListener("pointerup",end);deckEl.addEventListener("pointercancel",end);
+ deckEl.addEventListener("dragstart",e=>e.preventDefault());
+ deckEl.addEventListener("click",e=>{
   if(sup){sup=false;e.preventDefault();e.stopPropagation();return}
-  const c=e.target.closest(".card");if(!c)return;const i=cards.indexOf(c),f=cur();
-  if(e.detail&&near(i,f)!=f)go(near(i,f));else show(i)},true);
- ring.addEventListener("keydown",e=>{if(e.key=="ArrowRight"||e.key=="ArrowLeft"){e.preventDefault();go(aim()+(e.key=="ArrowRight"?1:-1))}});
- ring.addEventListener("focusin",e=>{const c=e.target.closest(".card");if(c&&e.target.matches(":focus-visible")){const f=cur(),t=near(cards.indexOf(c),f);if(t!=f)go(t)}});
+  const m=e.target.closest(".more");if(m)show(stopEls.indexOf(m.parentNode));else if(e.target.closest(".pic,h3"))show(at)},true);
+ deckEl.addEventListener("keydown",e=>{if(e.key=="ArrowRight"||e.key=="ArrowLeft"){e.preventDefault();go(aim()+(e.key=="ArrowRight"?1:-1))}});
  for(const b of document.querySelectorAll(".ctl button"))b.addEventListener("click",()=>go(aim()+ +b.dataset.d));
  put();
 }
@@ -456,35 +483,100 @@ for(const b of document.querySelectorAll("[data-open]"))b.addEventListener("clic
 /* the menu scrolls to its part without leaving a #name in the address, so closing a project still goes back cleanly */
 for(const a of document.querySelectorAll('nav a[href^="#"]'))a.addEventListener("click",e=>{const t=document.querySelector(a.getAttribute("href"));if(!t)return;e.preventDefault();if(t.tagName=="DETAILS")t.open=true;t.scrollIntoView()});
 if(hashAt()>=0){document.getElementById("work").scrollIntoView({behavior:"instant",block:"center"});show(hashAt(),false)}
-/* opening: three agents put the first screen together while you watch. Any input skips it */
+/* agents: three named cursors do the work where you can see it. They put the first screen together, set each project as you
+   come to it, and fill in the lists at the end as you reach them. Any input skips the opening */
+const abox=document.querySelector(".agents"),caret=abox.querySelector(".caret"),AG={l:abox.querySelector("#ag-l"),t:abox.querySelector("#ag-t"),m:abox.querySelector("#ag-m")},AP={};
+const ez=t=>{t=c01(t);return t*t*(3-2*t)},lp=(a,b,t)=>({x:mix(a.x,b.x,t),y:mix(a.y,b.y,t)});
+const place=(el,q)=>el.style.transform=`translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px)`;
+const cursor=(k,q,on)=>{if(q){place(AG[k],q);AP[k]=q}AG[k].classList.toggle("on",on)};
+const from=(k,q)=>AG[k].classList.contains("on")&&AP[k]?AP[k]:q;
+const careted=c=>{if(c){caret.style.opacity=1;caret.style.height=(c.h*.8).toFixed(1)+"px";place(caret,{x:c.x+1,y:c.y-c.h*.9})}else caret.style.opacity=0};
+const frame=()=>{const d=document.createElement("div");d.className="frame";abox.prepend(d);return d};
+const inset=q=>q>=1?"none":`inset(0 ${((1-q)*100).toFixed(1)}% ${((1-q)*100).toFixed(1)}% 0)`,wipe=q=>q>=1?"":`inset(0 ${((1-q)*100).toFixed(1)}% 0 0)`;
+const lines=el=>{const r=document.createRange(),L=[];r.selectNodeContents(el);for(const q of r.getClientRects()){if(q.width<1)continue;const l=L.find(l=>Math.abs(l.top-q.top)<q.height*.5);if(l){l.left=Math.min(l.left,q.left);l.right=Math.max(l.right,q.right);l.bottom=Math.max(l.bottom,q.bottom)}else L.push({left:q.left,right:q.right,top:q.top,bottom:q.bottom})}return L.sort((a,b)=>a.top-b.top)};
+/* text that appears a letter or a line at a time; set(f) shows the first f of it and says where the caret is */
+const text=(el,chars)=>{
+ const R=el.getBoundingClientRect(),L=lines(el),tot=L.reduce((s,l)=>s+l.right-l.left,0);let stops=null;
+ if(chars){const tn=el.firstChild,r=document.createRange();stops=[];for(let i=1;i<=tn.length;i++){r.setStart(tn,0);r.setEnd(tn,i);const q=[...r.getClientRects()].pop();stops.push({x:q.right,top:q.top})}}
+ return{rect:R,set(f){
+  const z=L[L.length-1];if(f>=1){el.style.clipPath="";return{x:z.right,y:z.bottom,h:z.bottom-z.top}}
+  let li=0,x=L[0].left;
+  if(stops){const i=Math.floor(f*stops.length);if(i>0){const s=stops[i-1];li=Math.max(0,L.findIndex(l=>Math.abs(l.top-s.top)<(l.bottom-l.top)*.5));x=s.x}}
+  else{let d=f*tot;while(li<L.length-1&&d>L[li].right-L[li].left){d-=L[li].right-L[li].left;li++}x=L[li].left+d}
+  const l=L[li],y0=l.top-R.top,y1=l.bottom-R.top+4,X=x-R.left,Wd=R.width+12;
+  el.style.clipPath=`polygon(-12px -12px,${Wd}px -12px,${Wd}px ${y0}px,${X}px ${y0}px,${X}px ${y1}px,-12px ${y1}px)`;
+  return{x,y:l.bottom,h:l.bottom-l.top}}}};
+/* one piece of work at a time for each name; starting another under the same name finishes the first at once */
+const jobs=new Map();let jf=0;
+function jtick(now){jf=0;for(const[k,j]of[...jobs]){if(jobs.get(k)!=j)continue;if(!j.t0)j.t0=now;const f=Math.min(1,(now-j.t0)/j.ms);j.step(f*j.ms/1000);if(f>=1&&jobs.get(k)==j){jobs.delete(k);j.end(false)}}if(jobs.size&&!jf)jf=requestAnimationFrame(jtick)}
+const stopJob=k=>{const j=jobs.get(k);if(j){jobs.delete(k);j.end(true)}};
+const job=(k,ms,step,end)=>{stopJob(k);jobs.set(k,{ms,step,end,t0:0});if(!jf)jf=requestAnimationFrame(jtick)};
+const away=()=>{cursor("l",null,false);cursor("t",null,false);careted(null)};
+/* a project: Layout draws the frame for the picture and the picture fills it, Type sets the title a letter at a time and then the line under it */
+const dfr=frame();
+const settle=i=>{const s=stopEls[i];s.querySelector("h3").style.clipPath=s.querySelector("p").style.clipPath=picEls[i].style.clipPath="";s.querySelector(".more").style.opacity="";for(const p of picEls)p.classList.remove("was");dfr.style.opacity=0};
+function setStop(i,quick){
+ stopJob("ag");
+ if(still.matches||quick||deckEl.classList.contains("raw")||dlg.open){settle(i);return}
+ const s=stopEls[i],h=s.querySelector("h3"),p=s.querySelector("p"),m=s.querySelector(".more"),pic=picEls[i];
+ const fh=text(h,true),fp=text(p),top0=h.getBoundingClientRect().top,tl=Math.min(.5,Math.max(.24,h.textContent.length*.018)),a0=.16,a1=a0+tl,b1=a1+.3,T=Math.max(b1+.3,1.05);
+ const st=fh.set(0);fp.set(0);m.style.opacity=0;pic.style.clipPath="inset(0 100% 0 0)";
+ const P=pic.getBoundingClientRect(),fl=from("l",{x:P.right+40,y:P.top-60}),ft=from("t",{x:st.x-70,y:st.y+34});
+ job("ag",T*1000,t=>{
+  const R=pic.getBoundingClientRect(),dy=h.getBoundingClientRect().top-top0,q=ez((t-.1)/.3);
+  dfr.style.cssText=`left:${R.left-5}px;top:${R.top-5}px;width:${R.width+10}px;height:${R.height+10}px;opacity:${t>.1&&t<.82?1:0};clip-path:${inset(q)}`;
+  pic.style.clipPath=wipe(ez((t-.36)/.42));
+  cursor("l",t<.1?lp(fl,{x:R.left-5,y:R.top-5},ez(t/.1)):t<.8?{x:R.left-5+(R.width+10)*q,y:R.top-5+(R.height+10)*q}:lp({x:R.right+5,y:R.bottom+5},{x:R.right+30,y:R.bottom+22},ez((t-.8)/.2)),t<.9);
+  let c=null,at;
+  if(t<a0)at=lp({x:ft.x,y:ft.y-dy},st,ez(t/a0));
+  else if(t<a1)c=at=fh.set((t-a0)/tl);
+  else{fh.set(1);const f=(t-a1)/.3;at=fp.set(Math.min(1,f));if(f<1)c=at;else at=lp(at,{x:at.x+44,y:at.y+30},ez((t-b1)/.3))}
+  m.style.opacity=t>b1-.06?"":0;
+  cursor("t",{x:at.x+4,y:at.y-3+dy},t<b1+.16);careted(c&&{x:c.x,y:c.y+dy,h:c.h});
+ },()=>{settle(i);away()});
+}
+onStop=setStop;
+const moving=!still.matches&&"IntersectionObserver"in window;
+if(moving){
+ const r=deckEl.getBoundingClientRect();if(r.top>=innerHeight||r.bottom<=0)deckEl.classList.add("raw");
+ new IntersectionObserver(es=>{for(const e of es){if(e.intersectionRatio>=.5){if(deckEl.classList.contains("raw")){deckEl.classList.remove("raw");setStop(wrap(Math.round(ringAt)),false)}}else if(!e.isIntersecting){stopJob("ag");deckEl.classList.add("raw")}}},{threshold:[0,.5]}).observe(deckEl);
+}
+/* the lists at the end: Layout frames a list and Type fills its rows in, top to bottom */
+{
+ const blocks=[...document.querySelectorAll(".idx>details,.idx>.last,.idx>.note")],seen=new WeakSet(),fr=frame();let nb=0;
+ const rowsOf=(b,all)=>b.tagName=="DETAILS"?[...(all?[b.querySelector("h2")]:[]),...(b.open?b.querySelectorAll("li"):[])]:b.classList.contains("last")?[...b.children]:[b];
+ const fill=(b,all)=>{
+  const rows=rowsOf(b,all);seen.add(b);b.classList.remove("raw");if(still.matches||!rows.length)return;
+  const lead=!jobs.has("ag"),gap=.08,dur=.3,T=.12+(rows.length-1)*gap+dur+.14;
+  for(const r of rows)r.style.clipPath="inset(0 100% 0 0)";
+  job(lead?"ag":"ix"+nb++,T*1000,t=>{
+   let c=null;rows.forEach((r,k)=>{const f=ez((t-.12-k*gap)/dur);r.style.clipPath=wipe(f);if(lead&&f>0&&f<1){const R=r.getBoundingClientRect();c={x:R.left+R.width*f,y:R.bottom-7,h:Math.min(26,R.height*.62)}}});
+   if(!lead)return;
+   const B=b.getBoundingClientRect(),q=ez(t/.26);
+   fr.style.cssText=`left:${B.left-10}px;top:${B.top-2}px;width:${B.width+20}px;height:${B.height+6}px;opacity:${t<T-.22?1:0};clip-path:${inset(q)}`;
+   cursor("l",{x:B.left-10+(B.width+20)*q,y:B.top-2+(B.height+6)*q},t<.42);
+   if(c)cursor("t",{x:c.x+4,y:c.y-3},true);else cursor("t",null,t>.12&&t<T-.1);careted(c);
+  },()=>{for(const r of rows)r.style.clipPath="";if(lead){fr.style.opacity=0;away()}});
+ };
+ if(moving){
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);fill(e.target,true)}},{threshold:.3});
+  for(const b of blocks){if(b.getBoundingClientRect().top>=innerHeight){b.classList.add("raw");io.observe(b)}else seen.add(b);
+   if(b.tagName=="DETAILS")b.addEventListener("toggle",()=>{if(b.open&&seen.has(b))fill(b,false)})}
+ }
+}
 function build(done){
- const box=document.querySelector(".agents");
- if(!root.classList.contains("build")||scrollY>60||!box){root.classList.remove("build");box?.remove();return null}
+ if(!root.classList.contains("build")||scrollY>60){root.classList.remove("build");return null}
  const h1=document.querySelector("#top h1"),p=document.querySelector("#top .t p"),links=[...document.querySelectorAll("nav a")],note=document.querySelector("#top .note");
- const ez=t=>{t=c01(t);return t*t*(3-2*t)},lp=(a,b,t)=>({x:mix(a.x,b.x,t),y:mix(a.y,b.y,t)});
- const lines=el=>{const r=document.createRange(),L=[];r.selectNodeContents(el);for(const q of r.getClientRects()){if(q.width<1)continue;const l=L.find(l=>Math.abs(l.top-q.top)<q.height*.5);if(l){l.left=Math.min(l.left,q.left);l.right=Math.max(l.right,q.right);l.bottom=Math.max(l.bottom,q.bottom)}else L.push({left:q.left,right:q.right,top:q.top,bottom:q.bottom})}return L.sort((a,b)=>a.top-b.top)};
- const text=(el,chars)=>{
-  const R=el.getBoundingClientRect(),L=lines(el),tot=L.reduce((s,l)=>s+l.right-l.left,0);let stops=null;
-  if(chars){const tn=el.firstChild,r=document.createRange();stops=[];for(let i=1;i<=tn.length;i++){r.setStart(tn,0);r.setEnd(tn,i);const q=[...r.getClientRects()].pop();stops.push({x:q.right,top:q.top})}}
-  return{rect:R,set(f){
-   const z=L[L.length-1];if(f>=1){el.style.clipPath="";return{x:z.right,y:z.bottom,h:z.bottom-z.top}}
-   let li=0,x=L[0].left;
-   if(stops){const i=Math.floor(f*stops.length);if(i>0){const s=stops[i-1];li=Math.max(0,L.findIndex(l=>Math.abs(l.top-s.top)<(l.bottom-l.top)*.5));x=s.x}}
-   else{let d=f*tot;while(li<L.length-1&&d>L[li].right-L[li].left){d-=L[li].right-L[li].left;li++}x=L[li].left+d}
-   const l=L[li],y0=l.top-R.top,y1=l.bottom-R.top+4,X=x-R.left,Wd=R.width+12;
-   el.style.clipPath=`polygon(-12px -12px,${Wd}px -12px,${Wd}px ${y0}px,${X}px ${y0}px,${X}px ${y1}px,-12px ${y1}px)`;
-   return{x,y:l.bottom,h:l.bottom-l.top}}}};
  const lr=links.map(a=>a.getBoundingClientRect()),menu={rect:{left:lr[0].left,top:lr[0].top,right:lr[lr.length-1].right,bottom:lr[0].bottom},set(f){const c=f>=1?links.length:f>0?Math.ceil(f*links.length):0;links.forEach((a,i)=>a.style.opacity=f>=1?"":i<c?1:0);const q=lr[Math.max(0,c-1)];return{x:c?q.right:q.left,y:q.bottom-8,h:0}}};
  const I=[{f:text(h1,true),d0:.25,d1:.55,a:.62,b:1.38},{f:text(p),d0:.75,d1:1,a:1.5,b:2.1},{f:menu,d0:1.2,d1:1.45,a:2.2,b:2.55},{f:text(note),d0:1.65,d1:1.9,a:2.68,b:3.1}],T=3.5;
- for(const s of I){s.end=s.f.set(1);s.start=s.cur=s.f.set(0);const R=s.f.rect,d=s.fr=document.createElement("div");d.className="frame";d.style.cssText=`left:${R.left-7}px;top:${R.top-7}px;width:${R.right-R.left+14}px;height:${R.bottom-R.top+14}px`;box.prepend(d)}
+ for(const s of I){s.end=s.f.set(1);s.start=s.cur=s.f.set(0);const R=s.f.rect,d=s.fr=frame();d.style.cssText=`left:${R.left-7}px;top:${R.top-7}px;width:${R.right-R.left+14}px;height:${R.bottom-R.top+14}px`}
  root.classList.remove("build");
- const caret=box.querySelector(".caret"),aL=box.querySelector("#ag-l"),aT=box.querySelector("#ag-t"),aM=box.querySelector("#ag-m");
- const place=(el,q)=>el.style.transform=`translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px)`;
+ const aL=AG.l,aT=AG.t,aM=AG.m;
  const wp=[[0,{x:-30,y:I[0].f.rect.top+70}]];for(const s of I){const R=s.f.rect;wp.push([s.d0,{x:R.left-7,y:R.top-7}],[s.d1,{x:R.right+7,y:R.bottom+7}])}
  const le=wp[wp.length-1];wp.push([le[0]+.6,{x:le[1].x+110,y:le[1].y+80}]);
  const S={done:false,terrain(x,y,on){place(aM,{x,y});aM.classList.toggle("on",on)}};
  let id=0,t0=0;
- const fin=()=>{if(S.done)return;S.done=true;cancelAnimationFrame(id);for(const s of I)s.f.set(1);box.classList.add("out");setTimeout(()=>box.remove(),340);for(const k of evs)removeEventListener(k,skip,true);done&&done()};
+ const fin=()=>{if(S.done)return;S.done=true;cancelAnimationFrame(id);for(const s of I){s.f.set(1);s.fr.remove()}for(const k in AG)AG[k].classList.remove("on");caret.style.opacity=0;for(const k of evs)removeEventListener(k,skip,true);done&&done()};
  const skip=e=>{if(e.type!="scroll"||scrollY>30)fin()},evs=["wheel","keydown","pointerdown","touchstart","resize","scroll"];
  for(const k of evs)addEventListener(k,skip,{capture:true,passive:true});
  function step(now){
@@ -499,7 +591,7 @@ function build(done){
   for(let j=0;j<I.length&&!q;j++){const s=I[j];if(t<s.a){const from=j?I[j-1].end:{x:-30,y:s.start.y},ta=j?I[j-1].b:.34;q=lp(from,s.start,ez((t-ta)/(s.a-ta)))}else if(t<=s.b)q=s.cur}
   if(!q){const z=I[I.length-1];q=lp(z.end,{x:z.end.x+70,y:z.end.y+60},ez((t-z.b)/.4))}
   place(aT,{x:q.x+4,y:q.y-3});aT.classList.toggle("on",t>.36&&t<I[I.length-1].b+.12);
-  if(car){caret.style.opacity=1;caret.style.height=(car.h*.8).toFixed(1)+"px";place(caret,{x:car.x+1,y:car.y-car.h*.9})}else caret.style.opacity=0;
+  careted(car);
   if(t>=T)fin();else id=requestAnimationFrame(step);
  }
  id=requestAnimationFrame(step);
@@ -511,34 +603,41 @@ function fail(){if(poster){cv.style.backgroundImage=`url(data:image/webp;base64,
 async function start(){
  const gl=cv.getContext("webgl2",{antialias:true,alpha:false,powerPreference:"high-performance"});if(!gl)return fail();
  gl.clearColor(1,1,1,1);gl.clear(16384);
- const{o,hAt}=await data();
+ const{o,hAt,hB}=await data();
  const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(x);return x};
  const prog=(v,f,names)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.bindAttribLocation(p,0,"g");gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw gl.getProgramInfoLog(p);const u={};for(const n of names)u[n]=gl.getUniformLocation(p,n);return{p,u}};
- const A=prog(VS,FS,["M","T","R","flatn","sun","eye","glow","map","mist","time","tall","wipe","px","mask","res","side","dis","topf","wdir","spot","L","walk"]);
+ const A=prog(VS,FS,["M","T","R","flatn","sun","eye","glow","map","mist","time","tall","wipe","px","mask","res","side","dis","topf","wdir","spot"]);
+ const TP=prog(TV,TF,["M","res","wd","flatn","walk","dash","spot","mask","side"]);
  const D=prog(PV,PF,["M","T","flatn","sun","glow","time","tall","ps","mask","side","dis","wdir"]);
  const Q=prog(QV,QF,["S","rs","a","b","vel","dt","on","asp","sub"]);
  const lin=()=>{for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v)};
  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,N,N,0,gl.RGBA,gl.FLOAT,o);lin();
- /* the trail as a small map: how far each spot is from it, and how far along it the nearest point lies */
- {const rt=new Float32Array(N*N*2);for(let i=0;i<N*N;i++)rt[2*i]=1;const pad=.05,tc=v=>(v+1)/2*N-.5;
-  for(let k=1;k<RT.p.length;k++){const a=RT.p[k-1],b=RT.p[k],dx=b[0]-a[0],dz=b[1]-a[1],l2=dx*dx+dz*dz||1e-9;
-   const x0=Math.max(0,Math.floor(tc(Math.min(a[0],b[0])-pad))),x1=Math.min(N-1,Math.ceil(tc(Math.max(a[0],b[0])+pad))),z0=Math.max(0,Math.floor(tc(Math.min(a[1],b[1])-pad))),z1=Math.min(N-1,Math.ceil(tc(Math.max(a[1],b[1])+pad)));
-   for(let z=z0;z<=z1;z++)for(let x=x0;x<=x1;x++){const px=(x+.5)/N*2-1,pz=(z+.5)/N*2-1,t=Math.min(1,Math.max(0,((px-a[0])*dx+(pz-a[1])*dz)/l2)),d=Math.hypot(px-a[0]-dx*t,pz-a[1]-dz*t),i=(z*N+x)*2;if(d<rt[i]){rt[i]=d;rt[i+1]=(RC[k-1]+(RC[k]-RC[k-1])*t)/RL}}}
-  gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RG16F,N,N,0,gl.RG,gl.FLOAT,rt);lin();gl.activeTexture(gl.TEXTURE0)}
  const G=phone()?320:512,pts=new Float32Array(G*G*2),ix=new Uint32Array((G-1)*(G-1)*6);
  for(let y=0,i=0;y<G;y++)for(let x=0;x<G;x++){pts[i++]=x/(G-1)*2-1;pts[i++]=y/(G-1)*2-1}
  for(let y=0,i=0;y<G-1;y++)for(let x=0;x<G-1;x++){const a=y*G+x;ix.set([a,a+G,a+1,a+1,a+G,a+G+1],i);i+=6}
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,pts,gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ix,gl.STATIC_DRAW);gl.enable(gl.DEPTH_TEST);
+ /* the trail as a ribbon: a pair of corners every few metres at the height of the ground, widened on screen so it keeps one width */
+ const TN=Math.ceil(RL/.004)+1,tb=new Float32Array(TN*22),tv=new Float32Array(TN*2),tv0=new Float32Array(TN),tp=i=>{const u=c01(i/(TN-1)),[x,z]=routeAt(u);return[x,hB(x,z)+.0012,z,u]};
+ for(let i=0;i<TN;i++){const a=tp(i),p=tp(Math.max(0,i-1)),n=tp(Math.min(TN-1,i+1));for(let k=0;k<2;k++)tb.set([a[0],a[1],a[2],p[0],p[1],p[2],n[0],n[1],n[2],k*2-1,a[3]],(i*2+k)*11)}
+ const tva=gl.createVertexArray(),tvb=gl.createBuffer();gl.bindVertexArray(tva);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,tb,gl.STATIC_DRAW);
+ for(const[l,n,o]of[[0,3,0],[1,3,12],[2,3,24],[3,2,36]]){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,44,o)}
+ gl.bindBuffer(gl.ARRAY_BUFFER,tvb);gl.bufferData(gl.ARRAY_BUFFER,tv,gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(4);gl.vertexAttribPointer(4,1,gl.FLOAT,false,0,0);gl.bindVertexArray(null);
+ /* which parts of the trail the eye can see: walk from each point toward the eye and stop if the ground gets in the way */
+ const seen=E=>{
+  for(let i=0;i<TN;i++){const x=tb[i*22],y=tb[i*22+1],z=tb[i*22+2];let dx=E[0]-x,dz=E[2]-z;const hl=Math.hypot(dx,dz)||1e-6,dy=(E[1]-y)/hl;dx/=hl;dz/=hl;let v=1;
+   for(let s=.01;s<hl;s+=.006+s*.06){const py=y+dy*s;if(py>tall)break;const px=x+dx*s,pz=z+dz*s;if(px<-1||px>1||pz<-1||pz>1)break;if(hB(px,pz)>py+.0012){v=0;break}}tv0[i]=v}
+  for(let i=0;i<TN;i++)tv[2*i]=tv[2*i+1]=(tv0[Math.max(0,i-1)]+2*tv0[i]+tv0[Math.min(TN-1,i+1)])/4;
+  gl.bindBuffer(gl.ARRAY_BUFFER,tvb);gl.bufferSubData(gl.ARRAY_BUFFER,0,tv)};
  const secs=[...document.querySelectorAll("main>*")],rest=secs.map(s=>!s.classList.contains("fly")),tall=(HI-LO)*EX,main=document.querySelector("main");
  let tops=[],ends=[],edge=0,w=0,h=0,dpr=1,tr=null,heroB=0;
  const fl=!!(gl.getExtension("EXT_color_buffer_float")||gl.getExtension("EXT_color_buffer_half_float"));
- const hero=document.querySelector("#top .t"),note=document.querySelector("#top .note"),ringEl=document.querySelector(".ring"),wsec=document.getElementById("work");
+ const hero=document.querySelector("#top .t"),note=document.querySelector("#top .note"),ringEl=deckEl,wsec=document.getElementById("work"),leadEl=document.querySelector(".lead"),shotsEl=deckEl.querySelector(".shots");
  const labels=[["torna",[0]],["rajgad",[0]]].map(([n,on])=>({el:document.getElementById("p-"+n),p:[PK[n][0],hAt(...PK[n]),PK[n][1]],on,x:0,y:0}));
  /* each project stands on one high point; the pin in front matches the card in front */
  const pins=[...document.querySelectorAll(".pin")].map((el,i)=>({el,i,p:[PJ[i][0],hAt(...PJ[i]),PJ[i][1]],x:0,y:0,l:0,d:0,hw:12+el.querySelector("b").textContent.length*4.4}));
  for(const p of pins)p.el.addEventListener("click",()=>{if(p.i==wrap(Math.round(ringAt)))show(p.i);else ringGo(p.i)});
- let zoom=0,ringY=0,fold=0,hdR=0,hdB=0,camF=0;
+ let zoom=0,ringY=0,fold=0,hdR=0,hdB=0,camF=0,picX=0,picY=0;
  /* the trail in profile: real heights along it, stop to stop */
  const prof=document.querySelector(".prof"),pm=prof.querySelector(".pm"),pds=[...prof.querySelectorAll(".pd")],SG=22,hs=[];
  for(let i=0;i<NP-1;i++)for(let k=0;k<SG;k++)hs.push(hAt(...routeAt(mix(RS[i],RS[i+1],k/SG))));hs.push(hAt(...PJ[NP-1]));
@@ -561,7 +660,7 @@ async function start(){
    gl.viewport(0,0,Wd,H);gl.clearColor(128/255,128/255,0,1);gl.clear(16384);tr.t.push(t);tr.f.push(b)}
   gl.clearColor(1,1,1,1);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,tr.t[0]);gl.activeTexture(gl.TEXTURE0)};
  const size=()=>{w=cv.clientWidth;h=cv.clientHeight;dpr=Math.min(devicePixelRatio||1,1.6);const Wp=Math.round(w*dpr),Hp=Math.round(h*dpr);if(cv.width!=Wp||cv.height!=Hp){cv.width=Wp;cv.height=Hp}trail();
-  const max=root.scrollHeight-innerHeight;tops=secs.map(s=>Math.min(max,Math.max(0,s.offsetTop+(s.offsetHeight-innerHeight)*(phone()?0:.5))));tops[0]=0;tops[1]=Math.min(max,wsec.offsetTop);ends=tops.slice();ends[1]=Math.min(max,tops[1]+Math.max(0,wsec.offsetHeight-innerHeight));heroB=hero.getBoundingClientRect().bottom+scrollY;edge=0;ringY=ringEl.offsetTop;if(!phone()){const b=Math.min(.6,Math.max(.26,(ringEl.offsetTop+40)/innerHeight));W[1][6]=1-2*Math.min(.3,Math.max(.17,132/innerHeight,b*.5));W[1][2]=Math.min(1.9,Math.max(1.4,.5/b))}const he=wsec.querySelector(".t"),hd=he.getBoundingClientRect();hdR=hd.right+26;hdB=he.offsetTop+he.offsetHeight+34;if(phone()){const b=he.offsetTop/innerHeight,d=Math.max(.2,165/innerHeight);hdB=he.offsetTop-6;P[1][11]=1-b-.05;P[1][12]=1-b+.09;P[1][6]=1-2*d}if(pos<0)pos=where();wake()};
+  const max=root.scrollHeight-innerHeight;tops=secs.map(s=>Math.min(max,Math.max(0,s.offsetTop+(s.offsetHeight-innerHeight)*(phone()?0:.5))));tops[0]=0;tops[1]=Math.min(max,wsec.offsetTop);ends=tops.slice();ends[1]=Math.min(max,tops[1]+Math.max(0,wsec.offsetHeight-innerHeight));heroB=hero.getBoundingClientRect().bottom+scrollY;edge=0;ringY=ringEl.offsetTop;{const a=shotsEl.getBoundingClientRect(),b=wsec.firstElementChild.getBoundingClientRect();picX=a.left;picY=a.top-b.top}if(!phone()){const b=Math.min(.7,Math.max(.4,ringEl.offsetTop/innerHeight));W[1][6]=1-2*Math.min(.36,Math.max(132/innerHeight,b*.58));W[1][2]=Math.min(2.3,Math.max(1.75,1.12/b))}const he=wsec.querySelector(".t"),hd=he.getBoundingClientRect();hdR=hd.right+26;hdB=he.offsetTop+he.offsetHeight+34;if(phone()){const b=he.offsetTop/innerHeight,d=Math.max(165/innerHeight,Math.min(.36,b*.56));hdB=he.offsetTop-.08*innerHeight;P[1][11]=1-b-.05;P[1][12]=1-b+.09;P[1][6]=1-2*d}if(pos<0)pos=where();wake()};
  const where=()=>{const y=scrollY;let i=0;while(i<tops.length-2&&y>=tops[i+1])i++;return i+c01((y-ends[i])/Math.max(1,tops[i+1]-ends[i]))};
  /* rest at each part with words, fly straight through the one without */
  const view=(V,pos)=>{
@@ -583,8 +682,11 @@ async function start(){
   for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let q=0;q<4;q++)s+=Px[q*4+r]*Vw[c*4+q];M[c*4+r]=s}
   const S=nrm([Math.sin(az*rad)*Math.cos(el*rad),Math.sin(el*rad),Math.cos(az*rad)*Math.cos(el*rad)]);
   gl.viewport(0,0,o.W,o.H);gl.useProgram(A.p);let u=A.u;
-  gl.uniformMatrix4fv(u.M,false,M);gl.uniform1i(u.T,0);gl.uniform1i(u.R,1);gl.uniform1f(u.flatn,map);gl.uniform3fv(u.sun,S);gl.uniform3fv(u.eye,E);gl.uniform3f(u.glow,gr,gg,gb);gl.uniform1f(u.map,map);gl.uniform1f(u.mist,mist);gl.uniform1f(u.time,time);gl.uniform1f(u.tall,tall);gl.uniform1f(u.wipe,o.wipe);gl.uniform1f(u.px,o.px);gl.uniform2f(u.mask,m0,m1);gl.uniform2f(u.res,o.W,o.H);gl.uniform1f(u.side,o.side);gl.uniform1f(u.dis,dis);gl.uniform1f(u.topf,o.topf);gl.uniform2f(u.wdir,.94,-.34);gl.uniform3fv(u.spot,o.spot||[0,0,0]);gl.uniform1i(u.L,2);gl.uniform2fv(u.walk,o.walk||[0,0]);
+  gl.uniformMatrix4fv(u.M,false,M);gl.uniform1i(u.T,0);gl.uniform1i(u.R,1);gl.uniform1f(u.flatn,map);gl.uniform3fv(u.sun,S);gl.uniform3fv(u.eye,E);gl.uniform3f(u.glow,gr,gg,gb);gl.uniform1f(u.map,map);gl.uniform1f(u.mist,mist);gl.uniform1f(u.time,time);gl.uniform1f(u.tall,tall);gl.uniform1f(u.wipe,o.wipe);gl.uniform1f(u.px,o.px);gl.uniform2f(u.mask,m0,m1);gl.uniform2f(u.res,o.W,o.H);gl.uniform1f(u.side,o.side);gl.uniform1f(u.dis,dis);gl.uniform1f(u.topf,o.topf);gl.uniform2f(u.wdir,.94,-.34);gl.uniform3fv(u.spot,o.spot||[0,0,0]);
   gl.clear(16640);gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_INT,0);
+  if(o.walk&&o.walk[1]>.003){
+   seen(E);gl.useProgram(TP.p);u=TP.u;gl.uniformMatrix4fv(u.M,false,M);gl.uniform2f(u.res,o.W,o.H);gl.uniform1f(u.wd,o.px*3.6);gl.uniform1f(u.flatn,map);gl.uniform2fv(u.walk,o.walk);gl.uniform1f(u.dash,RL/.016);gl.uniform3fv(u.spot,o.spot);gl.uniform2f(u.mask,m0,m1);gl.uniform1f(u.side,o.side);
+   gl.bindVertexArray(tva);gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.drawArrays(gl.TRIANGLE_STRIP,0,TN*2);gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.bindVertexArray(null)}
   if(dis>.001){
    gl.useProgram(D.p);u=D.u;gl.uniformMatrix4fv(u.M,false,M);gl.uniform1i(u.T,0);gl.uniform1f(u.flatn,map);gl.uniform3fv(u.sun,S);gl.uniform3f(u.glow,gr,gg,gb);gl.uniform1f(u.time,time);gl.uniform1f(u.tall,tall);gl.uniform1f(u.ps,o.px*1.9);gl.uniform2f(u.mask,m0,m1);gl.uniform1f(u.side,o.side);gl.uniform1f(u.dis,dis);gl.uniform2f(u.wdir,.94,-.34);
    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.drawArrays(gl.POINTS,0,G*G);gl.depthMask(true);gl.disable(gl.BLEND)}
@@ -617,8 +719,16 @@ async function start(){
   if(wk>.3){const ci=wrap(Math.round(ringAt)),ph=phone(),y0=scrollY,ht=y0<tops[1]?tops[1]-y0:y0>ends[1]?ends[1]-y0:0;
    for(const p of pins){const[a,b,c]=p.p,y=b*(1-map),q=[0,1,3].map(r=>M[r]*a+M[4+r]*y+M[8+r]*c+M[12+r]);p.x=Math.round((q[0]/q[2]*.5+.5)*w);p.y=Math.round((.5-q[1]/q[2]*.5)*h)}
    const bxs=[],ov=b=>bxs.some(o=>b[2]>o[0]&&b[0]<o[2]&&b[3]>o[1]&&b[1]<o[3]),bx=(p,l,c)=>{const cx=Math.min(w-80,Math.max(80,p.x)),bt=p.y-l-5,hw=c?88:p.hw;return[cx-hw,bt-(c?52:28),cx+hw,bt]};
-   for(const p of pins.slice().sort((a,b)=>(b.i==ci)-(a.i==ci)||a.x-b.x)){const c=p.i==ci;let l=30,b=bx(p,l,c),bare=false;if(!c&&!ph&&ov(b)){l=h<720?50:74;b=bx(p,l,c);if(ov(b)){bare=true;l=30}}if(!bare&&(c||!ph))bxs.push(b);if(p.l!=l){p.l=l;p.el.style.setProperty("--l",l+"px")}const dx=Math.round(Math.min(w-80,Math.max(80,p.x))-p.x);if(p.d!=dx){p.d=dx;p.el.style.setProperty("--dx",dx+"px")}p.el.style.transform=`translate(${p.x}px,${p.y}px)`;p.el.classList.toggle("cur",c);p.el.classList.toggle("bare",bare);p.el.classList.toggle("off",p.x<24||p.x>w-24||(bare||ph&&!c?p.y<64:b[1]<36)||!ph&&(p.y>ringY+ht+36||b[0]<hdR&&(bare?p.y:b[1])<hdB+ht)||ph&&p.y>hdB+ht)}mark()}
+   for(const p of pins.slice().sort((a,b)=>(b.i==ci)-(a.i==ci)||a.x-b.x)){const c=p.i==ci;let l=30,b=bx(p,l,c),bare=false;if(!c&&!ph&&ov(b)){l=h<720?50:74;b=bx(p,l,c);if(ov(b)){bare=true;l=30}}if(!bare&&(c||!ph))bxs.push(b);if(p.l!=l){p.l=l;p.el.style.setProperty("--l",l+"px")}const dx=Math.round(Math.min(w-80,Math.max(80,p.x))-p.x);if(p.d!=dx){p.d=dx;p.el.style.setProperty("--dx",dx+"px")}p.el.style.transform=`translate(${p.x}px,${p.y}px)`;p.el.classList.toggle("cur",c);p.el.classList.toggle("bare",bare);p.off=p.x<24||p.x>w-24||(bare||ph&&!c?p.y<64:b[1]<36)||!ph&&(p.y>ringY+ht+36||b[0]<hdR&&(bare?p.y:b[1])<hdB+ht)||ph&&p.y>hdB+ht;p.el.classList.toggle("off",p.off)}mark();
+   /* the line from the stop in front to its picture, once the walk has arrived */
+   const cp=pins[ci],lo=!ph&&root.classList.contains("pins")&&!cp.off&&Math.abs(ringAt-camF)<.05&&!ringEl.classList.contains("raw");
+   if(lo){const ex=Math.round(picX)+1,ey=Math.round(picY+ht)+1;leadEl.firstChild.setAttribute("d",`M${cp.x} ${cp.y+8}L${ex} ${ey}`);leadEl.lastChild.setAttribute("cx",ex);leadEl.lastChild.setAttribute("cy",ey)}leadEl.classList.toggle("on",lo)}else leadEl.classList.remove("on");
   if(B&&!B.done){const b=ease(c01((intro-.36)/.2));B.terrain(intro<.36?wipe*w:mix(w+24,labels[0].x,b),intro<.36?h*(.62+.045*Math.sin(intro*58)):mix(h*.62,labels[0].y,b),intro>.01&&intro<.97)}
+  else{
+   /* Terrain leads the walk: its cursor runs a little ahead along the trail while the hill turns */
+   const d=ringAt-camF,mv=wk>.72&&zoom<.25&&intro>=1&&!still.matches&&Math.abs(d)>.03;
+   if(mv){const[ax,az]=stopAt(camF+Math.sign(d)*Math.min(.2,Math.abs(d))),ay=hAt(ax,az),q=[0,1,3].map(r=>M[r]*ax+M[4+r]*ay+M[8+r]*az+M[12+r]);place(AG.m,{x:(q[0]/q[2]*.5+.5)*w,y:(.5-q[1]/q[2]*.5)*h})}
+   AG.m.classList.toggle("on",mv)}
  }
  function tick(now){
   raf=0;const dt=Math.min(.05,(now-(last||now))/1000);last=now;
@@ -641,7 +751,7 @@ async function start(){
  addEventListener("touchstart",()=>{ptr.has=false},{passive:true});
  addEventListener("touchmove",e=>{const t=e.touches[0];to(t.clientX,t.clientY);wake()},{passive:true});
  /* click the hill and it takes the push; drag it and it keeps turning after you let go */
- main.addEventListener("pointerdown",e=>{if(e.button||still.matches||e.target.closest("a,button,.t,.note,.ring,.ctl"))return;const t=performance.now();grab={id:e.pointerId,x:e.clientX,s0:spin,lt:t,t,v:0,drag:false,touch:e.pointerType=="touch"};if(!grab.touch)e.preventDefault();wake()});
+ main.addEventListener("pointerdown",e=>{if(e.button||still.matches||e.target.closest("a,button,.t,.note,.words,.shots,.ctl"))return;const t=performance.now();grab={id:e.pointerId,x:e.clientX,s0:spin,lt:t,t,v:0,drag:false,touch:e.pointerType=="touch"};if(!grab.touch)e.preventDefault();wake()});
  const drop=e=>{if(!grab||e.pointerId!=grab.id)return;const g=grab,t=performance.now();grab=null;root.classList.remove("grabbing");if(e.type=="pointercancel")return;
   if(g.drag)spinV=t-g.lt<120?Math.max(-900,Math.min(900,g.v)):0;else if(t-g.t<450){const s=(e.clientX/innerWidth-.5)*2;spinV+=(s<0?-1:1)*(150+190*Math.abs(s))}wake()};
  addEventListener("pointerup",drop);addEventListener("pointercancel",drop);
@@ -651,7 +761,7 @@ async function start(){
  onRing=onOpen=wake;
  endIntro=()=>{intro=1;wake()};
  begin();draw();
- window.__land={get pos(){return pos},get intro(){return intro},get spin(){return spin},get zoom(){return zoom},get ring(){return ringAt},get fold(){return fold},get cam(){return camF},set:(f,h)=>ringSet(f,h)};
+ window.__land={get pos(){return pos},get intro(){return intro},get spin(){return spin},get zoom(){return zoom},get ring(){return ringAt},get fold(){return fold},get cam(){return camF},get stop(){return wrap(Math.round(ringAt))},set:(f,h)=>ringSet(f,h)};
 }
 start().catch(e=>{console.error(e);fail()});
 </script>
