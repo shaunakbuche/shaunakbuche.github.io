@@ -13,7 +13,7 @@
 @font-face{font-family:Anek;font-weight:400;src:url(data:font/woff2;base64,{{F4}}) format("woff2")}
 @font-face{font-family:Anek;font-weight:600;src:url(data:font/woff2;base64,{{F6}}) format("woff2")}
 @font-face{font-family:AnekD;font-weight:500;src:url(data:font/woff2;base64,{{FD}}) format("woff2")}
-:root{color-scheme:light;--ink:#1f1c26;--soft:#5f5a69;--rose:#a33f6b;--x:clamp(20px,6vw,104px);--cw:clamp(230px,min(27vw,41svh),440px);--ih:calc(var(--cw)*.66);--ch:calc(var(--ih) + clamp(146px,285px - var(--cw)*.5,190px));--R:calc(var(--cw)*.866 + 48px)}
+:root{color-scheme:light;--ink:#1f1c26;--soft:#5f5a69;--rose:#a33f6b;--x:clamp(20px,6vw,104px);--cw:clamp(230px,min(27vw,41svh),440px);--ih:calc(var(--cw)*.66);--ch:calc(var(--ih) + clamp(146px,285px - var(--cw)*.5,190px));--R:calc(var(--cw)*.688 + 58px)}
 *{box-sizing:border-box}
 ::selection{background:#eadff5;color:var(--ink)}
 html{background:#fff;scroll-behavior:smooth;scrollbar-color:#cfc9d6 transparent}
@@ -39,30 +39,54 @@ main>*{min-height:100vh;min-height:100svh;padding:0 var(--x);display:flex;align-
 .t p{font-size:clamp(1.125rem,1rem + .35vw,1.3125rem)}
 .t p{margin-top:.8em}
 .soft{color:var(--soft)}
-#top{align-items:flex-start;justify-content:space-between;flex-direction:column;padding-top:clamp(92px,15vh,150px);padding-bottom:30px}
+#top{position:relative;align-items:flex-start;justify-content:space-between;flex-direction:column;padding-top:clamp(92px,15vh,150px);padding-bottom:30px}
 #top .t{width:min(37rem,100%)}
 #top .t p{font-size:clamp(1.1875rem,1rem + .55vw,1.5rem);line-height:1.42}
-.fly{min-height:80vh;min-height:80svh}
 .note{font-size:1rem;line-height:1.45;color:var(--soft);max-width:31rem}
-#contact{flex-direction:column;align-items:flex-start;justify-content:space-between;padding-top:clamp(92px,15vh,150px);padding-bottom:30px}
+:root{--kath:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M0 7 6 1l6 6' fill='none' stroke='%23d3c8e0'/%3E%3C/svg%3E")}
+#top::after,.idx::after{content:"";position:absolute;z-index:-1;pointer-events:none;right:max(var(--x),7vw);top:clamp(92px,15vh,150px);width:clamp(190px,21vw,300px);aspect-ratio:1;background:radial-gradient(circle,#cbbfdb 0 1.2px,#0000 1.8px) 0 0/20px 20px,radial-gradient(circle,#bccfe9 0 1.2px,#0000 1.8px) 10px 10px/20px 20px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);-webkit-mask:radial-gradient(closest-side,#000 30%,#0000);mask:radial-gradient(closest-side,#000 30%,#0000);opacity:.75}
+.idx::after{z-index:0;top:104px;width:clamp(170px,17vw,240px)}
+.idx>.note::before,.sheet::before{content:"";display:block;height:7px;background:var(--kath) repeat-x left bottom;border-bottom:1px solid #e3dfea;opacity:.9}
+.idx>.note::before{margin-bottom:14px}
+.sheet::before{position:absolute;left:clamp(28px,4vw,56px);right:clamp(28px,4vw,56px);top:0;border:0;transform:scaleY(-1)}
+/* the end: a plain index under what is left of the ridge */
+#end{flex-direction:column;align-items:stretch;justify-content:flex-end;padding:0}
+#end::before{content:"";flex:1 0 34svh}
+#end .idx{position:relative;width:auto;padding:96px var(--x) 30px;background:linear-gradient(#fff0,#fff 96px)}
+.idx>*{max-width:46rem}
+.idx h2{font-size:1.5rem;line-height:1.3;letter-spacing:0}
+.idx summary{display:flex;justify-content:space-between;align-items:center;padding:16px 0 8px;list-style:none;cursor:pointer}
+.idx summary::-webkit-details-marker{display:none}
+.idx summary::after{content:"";flex:none;width:7px;height:7px;margin-right:4px;border-right:1.5px solid #8d85a0;border-bottom:1.5px solid #8d85a0;transform:rotate(-45deg);transition:transform .2s cubic-bezier(.23,1,.32,1)}
+.idx details[open]>summary::after{transform:translateY(-2px) rotate(45deg)}
+.idx summary:focus-visible{outline:2px solid var(--rose);outline-offset:2px;border-radius:2px}
+.rows{list-style:none}
+.rows li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 28px;padding:9px 0;border-top:1px solid #e9e5ef}
+.rows i{color:var(--soft);margin-left:auto;text-align:right}
+.rows button{font:inherit;color:inherit;background:none;border:0;padding:10px 0;margin:-10px 0;text-align:left;cursor:pointer;text-decoration:underline 1px #b8b0c2;text-underline-offset:.22em;transition:color .15s ease}
+.rows button:hover{color:var(--rose);text-decoration-color:var(--rose)}
+.last{padding:16px 0 0}.last p{margin-top:6px}
+.idx .note{margin-top:34px;font-size:1rem}
 .peak{position:fixed;left:0;top:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .3s ease;white-space:nowrap;will-change:transform}
 .peak.on{opacity:1;transition:opacity .5s ease .1s}
 .peak span{position:absolute;left:0;bottom:46px;transform:translateX(-50%);text-align:center;font-size:1rem;line-height:1.25;color:var(--soft)}
 .peak b{display:block;font:500 1.5rem/1.3 AnekD,"Kohinoor Devanagari","Noto Sans Devanagari",sans-serif;color:var(--ink)}
 .peak i{position:absolute;left:-.5px;bottom:6px;width:1px;height:34px;background:#8d85a0}
 /* work: six projects on six high points of the ridge, and the same six as cards on a cylinder */
-#work{position:relative;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;text-align:center;min-height:112vh;min-height:112svh;scroll-margin-top:-6vh;padding:0 0 calc(6svh + 12px);overflow-x:clip}
-#work .t{position:absolute;left:var(--x);top:calc(6svh + clamp(84px,13vh,132px));width:min(17rem,100% - var(--x)*2);text-align:left}
+#work{position:relative;display:block;padding:0;min-height:0;text-align:center}
+.hold{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;min-height:100vh;min-height:100svh;padding:0 0 calc(3svh + 12px);overflow-x:clip}
+#work .t{position:absolute;left:var(--x);top:clamp(84px,13vh,132px);width:min(17rem,100% - var(--x)*2);text-align:left}
 #work .t p{font-size:1rem;line-height:1.45;color:var(--soft);margin-top:.5em}
 .ring{position:relative;width:100%;height:calc(var(--ch) + 70px);perspective:calc(var(--cw)*4.2);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .ring.drag{cursor:grabbing}
 .cyl{position:absolute;left:50%;top:44px;width:0;height:0;list-style:none;transform-style:preserve-3d;transform:translateZ(calc(var(--R)*-1)) rotateX(-9deg)}
-.card{position:absolute;left:calc(var(--cw)/-2);top:0;width:var(--cw);height:var(--ch);transform:rotateY(calc(var(--i)*60deg)) translateZ(var(--R));background:#fff;border:1px solid #e3dfea;border-radius:8px;overflow:hidden;text-align:left}
+.card{position:absolute;left:calc(var(--cw)/-2);top:0;width:var(--cw);height:var(--ch);transform:rotateY(calc(var(--i)*72deg)) translateZ(var(--R));background:#fff;border:1px solid #e3dfea;border-radius:8px;overflow:hidden;text-align:left}
 .card:nth-child(1){--i:0;--tint:#e3f3ea}.card:nth-child(2){--i:1;--tint:#e1ecf8}.card:nth-child(3){--i:2;--tint:#e6e4f8}.card:nth-child(4){--i:3;--tint:#f3e3f1}.card:nth-child(5){--i:4;--tint:#f9e4e6}.card:nth-child(6){--i:5;--tint:#fbeadf}
 .card>*{transition:opacity .18s ease}
 .ring:not(.drag) .card.front{cursor:pointer}
 .pic{display:block;width:100%;height:var(--ih);object-fit:cover;background:var(--tint);border-bottom:1px solid #eeebf2;-webkit-user-drag:none}
-.card h3{padding:13px 16px 0}
+.card h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:13px 16px 0}
+.num{flex:none;font:500 1em/1 AnekD,"Kohinoor Devanagari","Noto Sans Devanagari",sans-serif;color:#bdb3cc}
 .card p{padding:2px 16px 0;font-size:1rem;line-height:1.4;color:var(--soft)}
 .more{position:absolute;left:16px;bottom:9px;font:inherit;font-size:1rem;color:var(--ink);background:none;border:0;padding:6px 0;text-decoration:underline 1px #b8b0c2;text-underline-offset:.22em;transition:color .15s ease,text-decoration-color .15s ease}
 .card.away>*{opacity:0}
@@ -85,6 +109,7 @@ main>*{min-height:100vh;min-height:100svh;padding:0 var(--x);display:flex;align-
 .pin i{position:absolute;left:-.5px;bottom:5px;width:1px;height:var(--l,30px);background:#b3acc2;transition:height .3s cubic-bezier(.23,1,.32,1)}
 .pin span{position:absolute;left:0;bottom:calc(var(--l,30px) + 5px);transform:translateX(calc(-50% + var(--dx,0px)));padding:4px 8px;text-align:center;font-size:1rem;line-height:1.25;transition:bottom .3s cubic-bezier(.23,1,.32,1),color .15s ease}
 .pin b{font-weight:400}
+.pin.bare span,.pin.bare i{opacity:0;pointer-events:none}
 .pin small{display:none;font-size:.9375rem;color:var(--soft)}
 .pin.cur{color:var(--ink)}
 .pin.cur b{font-weight:600}
@@ -132,13 +157,13 @@ dialog[open]::backdrop{animation:fade .22s ease}
 @media(hover:hover) and (pointer:fine){a:hover,.ctl button:hover,.more:hover,.ring:not(.drag) .card.front:hover .more{color:var(--rose);text-decoration-color:var(--rose)}.pin:hover,.pager button:hover b,.x:hover{color:var(--rose)}.x:hover{border-color:var(--rose)}.touch{display:none}}
 @media not all and (hover:hover) and (pointer:fine){.mouse{display:none}}
 @media(max-width:760px){
-:root{--cw:262px;--ih:172px;--ch:334px;--R:254px}
+:root{--cw:262px;--ih:172px;--ch:334px;--R:212px}
 .t p{font-size:1.125rem}
 .card h3{padding:12px 14px 0}.card p{padding:2px 14px 0}.more{left:14px;bottom:1px;padding:12px 16px 12px 0}
 nav{left:0;padding:16px var(--x) 8px;background:linear-gradient(#fff 62%,#fff0)}
-#top{padding-top:84px}
+#top{padding-top:84px}#top::after,.idx::after{display:none}.sheet::before{left:var(--x);right:var(--x)}
 #top .t p{font-size:1.1875rem}
-#work{justify-content:flex-start;padding:clamp(200px,100svh - 446px,39svh) 0 0;gap:10px;min-height:122svh;scroll-margin:0;background:none}
+.hold{justify-content:flex-start;padding:clamp(200px,100svh - 446px,39svh) 0 0;gap:10px}
 #work .t{position:static;align-self:stretch;width:auto;padding:0 var(--x)}
 .pin span{display:none;padding:10px 12px}.pin.cur span{display:block}
 .pin::after{content:"";position:absolute;left:-22px;top:-22px;width:44px;height:44px}
@@ -151,16 +176,18 @@ nav{left:0;padding:16px var(--x) 8px;background:linear-gradient(#fff 62%,#fff0)}
 .txt h2{padding-right:84px}
 .x{margin:0 0 -38px auto}
 .ring{perspective:900px;height:calc(var(--ch) + 36px)}.cyl{top:-14px}#work .t p{display:none}
-#contact{padding-top:96px}
+#end .idx{padding-top:80px}.rows li{padding:10px 0}
 .peak b{font-size:1.25rem}
 }
 @media(max-width:760px) and (max-height:740px){:root{--ih:140px;--ch:302px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a,.peak,.peak.on,.card>*,.ctl button,.pin,.pins .pin,.pin i,.pin span,.more,.x{transition:none}dialog[open] .sheet,dialog[open]::backdrop{animation:none}}
+@media(min-height:560px){#work{height:160vh;height:160svh}.hold{position:sticky;top:0;height:100vh;height:100svh}}
+@media(max-width:760px) and (max-height:637px){#work{height:auto}.hold{position:relative;height:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a,.peak,.peak.on,.card>*,.idx summary::after,.rows button,.ctl button,.pin,.pins .pin,.pin i,.pin span,.more,.x{transition:none}dialog[open] .sheet,dialog[open]::backdrop{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="land" aria-hidden="true"></canvas>
-<nav aria-label="Main"><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#awards">Awards</a><a href="#contact">Contact</a></nav>
 <div class="peak" id="p-torna" aria-hidden="true"><i></i><span><b lang="mr">तोरणा</b>Torna, 1,403 m</span></div>
 <div class="peak" id="p-rajgad" aria-hidden="true"><i></i><span><b lang="mr">राजगड</b>Rajgad, 1,376 m</span></div>
 <button type="button" class="pin"><i></i><span><b>Belonging study</b><small>{{E0}}</small></span></button>
@@ -168,30 +195,43 @@ nav{left:0;padding:16px var(--x) 8px;background:linear-gradient(#fff 62%,#fff0)}
 <button type="button" class="pin"><i></i><span><b>Vigil</b><small>{{E2}}</small></span></button>
 <button type="button" class="pin"><i></i><span><b>ASCEND</b><small>{{E3}}</small></span></button>
 <button type="button" class="pin"><i></i><span><b>Student council</b><small>{{E4}}</small></span></button>
-<button type="button" class="pin"><i></i><span><b>Seoul</b><small>{{E5}}</small></span></button>
 <main>
 <section id="top">
 <div class="t"><h1>Shaunak Buche</h1><p>Most of what I work on comes back to disability: in classrooms, in research and in student government.</p></div>
 <p class="note">Rajgad and Torna, two hill forts on one ridge in Maharashtra, drawn from real elevation data. <span class="mouse">Move your cursor to see the map under it. Drag the hill to spin it.</span><span class="touch">Tap the hill to spin it.</span></p>
 </section>
-<section id="work">
-<div class="t"><h2>Work</h2><p>Six projects on six high points of the ridge. Pick a peak, turn the cards or drag along the line.</p></div>
+<section id="work"><div class="hold">
+<div class="t"><h2>Work</h2><p>Five projects along one trail over the ridge. Turn the cards and the hill turns with them.</p></div>
 <div class="ring" role="group" aria-roledescription="carousel" aria-label="Projects" tabindex="0"><ul class="cyl">
-<li class="card"><img class="pic" src="data:image/webp;base64,{{T:belong}}" width="560" height="370" alt="" draggable="false"><h3>Harvard belonging study</h3><p>Where kids feel welcome at school, drawn on a map.</p><button type="button" class="more">Read more<span class="vh"> about Harvard belonging study</span></button></li>
-<li class="card"><img class="pic" src="data:image/webp;base64,{{T:fang}}" width="560" height="370" alt="" draggable="false"><h3>FANG</h3><p>A pilot’s fuel cup that also checks for microbes.</p><button type="button" class="more">Read more<span class="vh"> about FANG</span></button></li>
-<li class="card"><img class="pic" src="data:image/webp;base64,{{T:vigil}}" width="560" height="370" alt="" draggable="false"><h3>Vigil</h3><p>A headband that watches a patient’s vital signs.</p><button type="button" class="more">Read more<span class="vh"> about Vigil</span></button></li>
-<li class="card"><img class="pic" src="data:image/webp;base64,{{T:ascend}}" width="560" height="370" alt="" draggable="false"><h3>ASCEND</h3><p>Free lessons about disability for anyone who wants them.</p><button type="button" class="more">Read more<span class="vh"> about ASCEND</span></button></li>
-<li class="card"><img class="pic" src="data:image/webp;base64,{{T:nasc}}" width="560" height="370" alt="" draggable="false"><h3>NASC VP of Advocacy</h3><p>Bringing digital safety and inclusion to student councils.</p><button type="button" class="more">Read more<span class="vh"> about NASC VP of Advocacy</span></button></li>
-<li class="card"><img class="pic" src="data:image/webp;base64,{{T:nsliy}}" width="560" height="370" alt="" draggable="false"><h3>NSLI-Y in Seoul</h3><p>Six weeks in Seoul, learning Korean with a host family.</p><button type="button" class="more">Read more<span class="vh"> about NSLI-Y in Seoul</span></button></li>
+<li class="card"><img class="pic" src="data:image/webp;base64,{{T:belong}}" width="560" height="370" alt="" draggable="false"><h3>Harvard belonging study<span class="num" lang="mr" aria-hidden="true">१</span></h3><p>Where kids feel welcome at school, drawn on a map.</p><button type="button" class="more">Read more<span class="vh"> about Harvard belonging study</span></button></li>
+<li class="card"><img class="pic" src="data:image/webp;base64,{{T:fang}}" width="560" height="370" alt="" draggable="false"><h3>FANG<span class="num" lang="mr" aria-hidden="true">२</span></h3><p>A pilot’s fuel cup that also checks for microbes.</p><button type="button" class="more">Read more<span class="vh"> about FANG</span></button></li>
+<li class="card"><img class="pic" src="data:image/webp;base64,{{T:vigil}}" width="560" height="370" alt="" draggable="false"><h3>Vigil<span class="num" lang="mr" aria-hidden="true">३</span></h3><p>A headband that watches a patient’s vital signs.</p><button type="button" class="more">Read more<span class="vh"> about Vigil</span></button></li>
+<li class="card"><img class="pic" src="data:image/webp;base64,{{T:ascend}}" width="560" height="370" alt="" draggable="false"><h3>ASCEND<span class="num" lang="mr" aria-hidden="true">४</span></h3><p>Free lessons about disability for anyone who wants them.</p><button type="button" class="more">Read more<span class="vh"> about ASCEND</span></button></li>
+<li class="card"><img class="pic" src="data:image/webp;base64,{{T:nasc}}" width="560" height="370" alt="" draggable="false"><h3>NASC VP of Advocacy<span class="num" lang="mr" aria-hidden="true">५</span></h3><p>Bringing digital safety and inclusion to student councils.</p><button type="button" class="more">Read more<span class="vh"> about NASC VP of Advocacy</span></button></li>
 </ul></div>
-<div class="ctl"><button type="button" data-d="-1">Previous</button><svg class="prof" viewBox="0 0 500 56" aria-hidden="true"><path d="M14 40H486"/><circle class="pd" r="3.5" cx="14.0" cy="40"/><circle class="pd" r="3.5" cx="108.4" cy="40"/><circle class="pd" r="3.5" cx="202.8" cy="40"/><circle class="pd" r="3.5" cx="297.2" cy="40"/><circle class="pd" r="3.5" cx="391.6" cy="40"/><circle class="pd" r="3.5" cx="486.0" cy="40"/><circle class="pm" r="5.5" cx="14" cy="40"/></svg><button type="button" data-d="1">Next</button></div>
-</section>
-<div class="fly" aria-hidden="true"></div>
-<div class="fly" aria-hidden="true"></div>
-<div class="fly" aria-hidden="true"></div>
-<section id="contact">
-<div class="t"><h2>Contact</h2><p>My code is on <a href="https://github.com/shaunakbuche">GitHub</a>.</p></div>
+<div class="ctl"><button type="button" data-d="-1">Previous</button><svg class="prof" viewBox="0 0 500 56" aria-hidden="true"><path d="M14 40H486"/><circle class="pd" r="3.5" cx="14.0" cy="40"/><circle class="pd" r="3.5" cx="108.4" cy="40"/><circle class="pd" r="3.5" cx="202.8" cy="40"/><circle class="pd" r="3.5" cx="297.2" cy="40"/><circle class="pd" r="3.5" cx="391.6" cy="40"/><circle class="pm" r="5.5" cx="14" cy="40"/></svg><button type="button" data-d="1">Next</button></div>
+</div></section>
+<section id="end">
+<div class="idx t">
+<details id="awards" open><summary><h2>Awards</h2></summary>
+<ul class="rows">
+<li><span>Conrad Challenge</span><i>Power Pitch Award, Health &amp; Nutrition</i></li>
+<li><span>Diamond Challenge</span><i>Gore Innovation Excellence Prize</i></li>
+<li><span>Coca-Cola Scholars</span><i>Semifinalist</i></li>
+<li><span>NSLI-Y</span><i>State Department scholarship, Korean</i></li>
+<li><span>Princeton Prize in Race Relations</span><i>Certificate of Accomplishment</i></li>
+</ul></details>
+<details id="projects"><summary><h2>Projects</h2></summary>
+<ul class="rows">
+<li><button type="button" data-open="0">Harvard belonging study</button><i>Research assistant</i></li>
+<li><button type="button" data-open="1">FANG</button><i>Co-designer</i></li>
+<li><button type="button" data-open="2">Vigil</button><i>Co-founder</i></li>
+<li><button type="button" data-open="3">ASCEND</button><i>Creator</i></li>
+<li><button type="button" data-open="4">National Association of Student Councils</button><i>Vice President of Advocacy</i></li>
+</ul></details>
+<div class="last" id="contact"><h2>Contact</h2><p><a href="https://github.com/shaunakbuche">GitHub</a></p></div>
 <p class="note">Terrain data courtesy of the U.S. Geological Survey, via Mapzen.</p>
+</div>
 </section>
 </main>
 <dialog id="pj">
@@ -217,10 +257,6 @@ nav{left:0;padding:16px var(--x) 8px;background:linear-gradient(#fff 62%,#fff0)}
 <div class="txt"><h2 id="pj-t4">NASC VP of Advocacy</h2><p>Students are usually the last people asked about their own schools. I ran for Vice President of Advocacy at the National Association of Student Councils to change that, and I hold the office this school year.</p><p>My two issues are digital safety and disability inclusion. The job is getting student councils around the country to take them on, and making sure the students most affected are in the room when they do.</p><p>In November I spoke at the National Education Advocacy Summit in Washington, and the next day I went to congressional offices on Capitol Hill.</p><p class="links"><a href="https://nasc.principals.org/leadership-development/national-student-council/nsc-officers-26-27/">See the national officers page</a></p></div>
 <div class="figs"><figure><img loading="lazy" decoding="async" {{I:nasc-speaking}} alt="Shaunak speaking at a podium beside a screen that reads Monday Welcome."><figcaption>Speaking at the National Education Advocacy Summit, November 2026.</figcaption></figure><figure><img loading="lazy" decoding="async" {{I:nasc-capitol}} alt="A large group standing in front of the U.S. Capitol."><figcaption>The summit group outside the Capitol.</figcaption></figure></div>
 </article>
-<article id="nsliy" hidden>
-<div class="txt"><h2 id="pj-t5">NSLI-Y in Seoul</h2><p>NSLI-Y is a State Department scholarship that sends high school students abroad to learn a language. I spent six weeks of summer 2026 in Seoul learning Korean.</p><p>I lived with a host family, took Korean classes, and taught lessons at two schools, in Korean.</p><p>Korean is my third language, after Marathi and English.</p><p class="links"><a href="https://www.nsliforyouth.org/">Read about NSLI-Y</a></p></div>
-<div class="figs"><figure><img loading="lazy" decoding="async" {{I:nsliy-certificate}} alt="Certificate from the United States Department of State for the 2026 NSLI-Y Korean summer program."><figcaption>The certificate from the State Department.</figcaption></figure></div>
-</article>
 <p class="pager"><button type="button" data-go="-1">Previous<b></b></button><button type="button" data-go="1">Next<b></b></button></p>
 </div>
 </dialog>
@@ -243,19 +279,15 @@ const sub=(a,b)=>a.map((x,i)=>x-b[i]),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),n
 const W=[
  [ .07, .05, 2.36, 14,  20,  .06,-.43, 0, .60,  -64, 30, -.9,-.8, 1.0,.865,.80, 0],
  [ .04,-.02, 1.85, 10,  18,  .00, .46, 0, .50,  -58, 32, -.9,-.8, 1.0,.885,.82, 0],
- [ .42, .20, 1.22, -26, 22,  .12,-.10, 0, .50, -118, 34, -.9,-.8, 1.0,.93,.80, 0],
- [ .08, .03,  .86,   8, 12,  .10,-.10, 0, .66,  -70, 30, -.9,-.8, 1.0,.90,.80, 0],
- [-.30,-.16, 1.30, 38,  25, -.10,-.12, 0, .48,  -26, 34, -.9,-.8, 1.0,.86,.86, 0],
- [ .06, .00, 2.20, 200, 14,  .06,-.30, 0, .72,  128, 20, -.9,-.8, 1.0,.80,.80, .37]];
-/* in Work the camera looks at each project's peak from its own side */
-const YW=[44,34,12,-4,-22,-30];
+ [ .06, .00, 2.30, 200, 15,  .00, .64, 0, .72,  128, 20, -.9,-.8, 1.0,.80,.80, .37]];
+/* the projects sit along one trail over the ridge, and the trail keeps to the high ground between them */
+const RT={{ROUTE}},RC=[0];for(let i=1;i<RT.p.length;i++)RC.push(RC[i-1]+Math.hypot(RT.p[i][0]-RT.p[i-1][0],RT.p[i][1]-RT.p[i-1][1]));
+const RL=RC[RC.length-1],RS=RT.s.map(i=>RC[i]/RL),Y0=44;
+const routeAt=u=>{const d=Math.min(1,Math.max(0,u))*RL;let i=1;while(i<RC.length-1&&RC[i]<d)i++;const t=(d-RC[i-1])/Math.max(1e-9,RC[i]-RC[i-1]),a=RT.p[i-1],b=RT.p[i];return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]};
 const P=[
  [ .09, .03, 4.4, 8,  25,  .00,-.22, 0, .60,  -64, 30, -.9,-.8, 1.0,.865,.80, 0],
- [ .04,-.02, 3.3, 10,  22,  .00, .54, 0, .50,  -58, 32,  .57,.70, 1.0,.885,.82, 0],
- [ .44, .20, 1.9, -26, 24,  .00, .06, 0, .50, -118, 34, -.9,-.8, 1.0,.93,.80, 0],
- [ .08, .03, 1.6,   8, 15,  .00,-.12, 0, .66,  -70, 30, -.9,-.8, 1.0,.90,.80, 0],
- [-.32,-.18, 1.9, 38,  26,  .00, .06, 0, .48,  -26, 34, -.9,-.8, 1.0,.86,.86, 0],
- [ .06, .00, 4.2, 194, 17,  .00,-.16, 0, .72,  128, 20, -.9,-.8, 1.0,.80,.80, .37]];
+ [ .04,-.02, 2.5, 10,  22,  .00, .54, 0, .50,  -58, 32,  .57,.70, 1.0,.885,.82, 0],
+ [ .06, .00, 4.4, 194, 18,  .00, .66, 0, .72,  128, 20, -.9,-.8, 1.0,.80,.80, .37]];
 const NOISE=`float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
 float gone(vec2 g,float dis,vec2 wdir){return dis*1.5-(dot(g,wdir)*.35+.5)-(ns(g*3.)*.6+ns(g*11.)*.4-.5)*.45;}`;
@@ -263,7 +295,7 @@ const VS=`#version 300 es
 precision highp float;in vec2 g;uniform mat4 M;uniform sampler2D T;uniform float flatn;out vec3 w;
 void main(){float h=textureLod(T,g*.5+.5,0.).r;w=vec3(g.x,h,g.y);gl_Position=M*vec4(g.x,h*(1.-flatn),g.y,1.);}`;
 const FS=`#version 300 es
-precision highp float;in vec3 w;out vec4 o;uniform sampler2D T,R;uniform vec3 sun,eye,glow,spot;uniform float map,mist,time,tall,wipe,px,side,dis,topf;uniform vec2 mask,res,wdir;
+precision highp float;in vec3 w;out vec4 o;uniform sampler2D T,R,L;uniform vec3 sun,eye,glow,spot;uniform vec2 walk;uniform float map,mist,time,tall,wipe,px,side,dis,topf;uniform vec2 mask,res,wdir;
 ${NOISE}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*ns(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
 float line(float v,float wd){float f=fwidth(v);return (1.-smoothstep(wd*.5,wd*.5+1.,abs(fract(v-.5)-.5)/f))*(1.-smoothstep(.22,.55,f));}
@@ -303,6 +335,13 @@ void main(){
  float top=mist*.62;
  float cl=smoothstep(top+.13,top-.22,e+(f-.5)*.62)*(1.-mp);
  c=mix(c,vec3(1.),cl*min(1.,mist*2.2));
+ /* the trail, lying on the ground: rose where it has been walked, dashed where it is still ahead, and a dot for where you are */
+ vec2 tl=texture(L,uv).rg;float tf=fwidth(tl.r)+1e-5,tw=.0015+tf*1.3;
+ float been=1.-smoothstep(walk.x-.003,walk.x+.003,tl.g),dq=fract(tl.g*${(RL/.016).toFixed(1)}),dsh=smoothstep(0.,.1,dq)*(1.-smoothstep(.5,.6,dq));
+ c=mix(c,vec3(1.),(1.-smoothstep(tw*1.8-tf,tw*1.8+tf*2.,tl.r))*walk.y*.38);
+ c=mix(c,mix(vec3(.37,.34,.46),vec3(.66,.2,.37),been),(1.-smoothstep(tw-tf,tw+tf,tl.r))*walk.y*mix(.9*dsh,1.,been));
+ float hr=length(w.xz-spot.xy),hf=fwidth(hr)+1e-5;
+ c=mix(c,vec3(1.),(1.-smoothstep(.011-hf,.011+hf,hr))*spot.z);c=mix(c,vec3(.66,.2,.37),(1.-smoothstep(.007-hf,.007+hf,hr))*spot.z);
  float r=length(w.xz*vec2(1.,1.04))+(f-.5)*.22*(1.-map);
  c=mix(c,vec3(1.),smoothstep(.62,.95,r));
  float ds=length(eye-w);c=mix(c,vec3(1.),smoothstep(0.,1.9,ds-length(eye))*.5*(1.-map));
@@ -366,7 +405,7 @@ async function data(){
 
 /* a project opens as a sheet with the longer story and its pictures */
 const dlg=document.getElementById("pj"),arts=[...dlg.querySelectorAll("article")],NP=arts.length,wrap=i=>((i%NP)+NP)%NP,pager=[...dlg.querySelectorAll(".pager button")];
-let ringAt=0,onRing=null,ringGo=null,ringSet=null,openAt=-1,zoomI=0,onOpen=null,pushed=false;
+let opener=null,ringAt=0,onRing=null,ringGo=null,ringSet=null,openAt=-1,zoomI=0,onOpen=null,pushed=false;
 const hashAt=()=>arts.findIndex(a=>"#"+a.id==location.hash);
 function show(i,hist=true){
  i=wrap(i);arts.forEach((a,k)=>a.hidden=k!=i);dlg.setAttribute("aria-labelledby","pj-t"+i);
@@ -374,7 +413,7 @@ function show(i,hist=true){
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;openAt=zoomI=i;ringGo&&ringGo(i);onOpen&&onOpen();
  if(hist){const h="#"+arts[i].id;if(pushed)history.replaceState({pj:1},"",h);else{history.pushState({pj:1},"",h);pushed=true}}
 }
-dlg.addEventListener("close",()=>{openAt=-1;onOpen&&onOpen();requestAnimationFrame(()=>document.querySelectorAll(".more")[zoomI].focus({preventScroll:true}));if(pushed){pushed=false;history.back()}else if(hashAt()>=0)history.replaceState(null,"",location.pathname+location.search)});
+dlg.addEventListener("close",()=>{openAt=-1;onOpen&&onOpen();const back=opener||document.querySelectorAll(".more")[zoomI];opener=null;requestAnimationFrame(()=>back.focus({preventScroll:true}));if(pushed){pushed=false;history.back()}else if(hashAt()>=0)history.replaceState(null,"",location.pathname+location.search)});
 dlg.addEventListener("click",e=>{const b=e.target.closest(".pager button");if(b)show(openAt+ +b.dataset.go);else if(e.target==dlg||e.target.closest("[data-close]"))dlg.close()});
 dlg.addEventListener("keydown",e=>{if((e.key=="ArrowRight"||e.key=="ArrowLeft")&&!e.metaKey&&!e.altKey&&!e.ctrlKey){e.preventDefault();show(openAt+(e.key=="ArrowRight"?1:-1))}});
 addEventListener("popstate",()=>{const i=hashAt();if(i>=0){pushed=true;show(i,false)}else if(dlg.open){pushed=false;dlg.close()}});
@@ -413,6 +452,9 @@ addEventListener("popstate",()=>{const i=hashAt();if(i>=0){pushed=true;show(i,fa
  for(const b of document.querySelectorAll(".ctl button"))b.addEventListener("click",()=>go(aim()+ +b.dataset.d));
  put();
 }
+for(const b of document.querySelectorAll("[data-open]"))b.addEventListener("click",()=>{opener=b;show(+b.dataset.open)});
+/* the menu scrolls to its part without leaving a #name in the address, so closing a project still goes back cleanly */
+for(const a of document.querySelectorAll('nav a[href^="#"]'))a.addEventListener("click",e=>{const t=document.querySelector(a.getAttribute("href"));if(!t)return;e.preventDefault();if(t.tagName=="DETAILS")t.open=true;t.scrollIntoView()});
 if(hashAt()>=0){document.getElementById("work").scrollIntoView({behavior:"instant",block:"center"});show(hashAt(),false)}
 /* opening: three agents put the first screen together while you watch. Any input skips it */
 function build(done){
@@ -472,28 +514,34 @@ async function start(){
  const{o,hAt}=await data();
  const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(x);return x};
  const prog=(v,f,names)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.bindAttribLocation(p,0,"g");gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw gl.getProgramInfoLog(p);const u={};for(const n of names)u[n]=gl.getUniformLocation(p,n);return{p,u}};
- const A=prog(VS,FS,["M","T","R","flatn","sun","eye","glow","map","mist","time","tall","wipe","px","mask","res","side","dis","topf","wdir","spot"]);
+ const A=prog(VS,FS,["M","T","R","flatn","sun","eye","glow","map","mist","time","tall","wipe","px","mask","res","side","dis","topf","wdir","spot","L","walk"]);
  const D=prog(PV,PF,["M","T","flatn","sun","glow","time","tall","ps","mask","side","dis","wdir"]);
  const Q=prog(QV,QF,["S","rs","a","b","vel","dt","on","asp","sub"]);
  const lin=()=>{for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v)};
  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,N,N,0,gl.RGBA,gl.FLOAT,o);lin();
+ /* the trail as a small map: how far each spot is from it, and how far along it the nearest point lies */
+ {const rt=new Float32Array(N*N*2);for(let i=0;i<N*N;i++)rt[2*i]=1;const pad=.05,tc=v=>(v+1)/2*N-.5;
+  for(let k=1;k<RT.p.length;k++){const a=RT.p[k-1],b=RT.p[k],dx=b[0]-a[0],dz=b[1]-a[1],l2=dx*dx+dz*dz||1e-9;
+   const x0=Math.max(0,Math.floor(tc(Math.min(a[0],b[0])-pad))),x1=Math.min(N-1,Math.ceil(tc(Math.max(a[0],b[0])+pad))),z0=Math.max(0,Math.floor(tc(Math.min(a[1],b[1])-pad))),z1=Math.min(N-1,Math.ceil(tc(Math.max(a[1],b[1])+pad)));
+   for(let z=z0;z<=z1;z++)for(let x=x0;x<=x1;x++){const px=(x+.5)/N*2-1,pz=(z+.5)/N*2-1,t=Math.min(1,Math.max(0,((px-a[0])*dx+(pz-a[1])*dz)/l2)),d=Math.hypot(px-a[0]-dx*t,pz-a[1]-dz*t),i=(z*N+x)*2;if(d<rt[i]){rt[i]=d;rt[i+1]=(RC[k-1]+(RC[k]-RC[k-1])*t)/RL}}}
+  gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RG16F,N,N,0,gl.RG,gl.FLOAT,rt);lin();gl.activeTexture(gl.TEXTURE0)}
  const G=phone()?320:512,pts=new Float32Array(G*G*2),ix=new Uint32Array((G-1)*(G-1)*6);
  for(let y=0,i=0;y<G;y++)for(let x=0;x<G;x++){pts[i++]=x/(G-1)*2-1;pts[i++]=y/(G-1)*2-1}
  for(let y=0,i=0;y<G-1;y++)for(let x=0;x<G-1;x++){const a=y*G+x;ix.set([a,a+G,a+1,a+1,a+G,a+G+1],i);i+=6}
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,pts,gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ix,gl.STATIC_DRAW);gl.enable(gl.DEPTH_TEST);
  const secs=[...document.querySelectorAll("main>*")],rest=secs.map(s=>!s.classList.contains("fly")),tall=(HI-LO)*EX,main=document.querySelector("main");
- let tops=[],edge=0,w=0,h=0,dpr=1,tr=null,heroB=0;
+ let tops=[],ends=[],edge=0,w=0,h=0,dpr=1,tr=null,heroB=0;
  const fl=!!(gl.getExtension("EXT_color_buffer_float")||gl.getExtension("EXT_color_buffer_half_float"));
  const hero=document.querySelector("#top .t"),note=document.querySelector("#top .note"),ringEl=document.querySelector(".ring"),wsec=document.getElementById("work");
- const labels=[["torna",[0,4]],["rajgad",[0,2]]].map(([n,on])=>({el:document.getElementById("p-"+n),p:[PK[n][0],hAt(...PK[n]),PK[n][1]],on,x:0,y:0}));
+ const labels=[["torna",[0]],["rajgad",[0]]].map(([n,on])=>({el:document.getElementById("p-"+n),p:[PK[n][0],hAt(...PK[n]),PK[n][1]],on,x:0,y:0}));
  /* each project stands on one high point; the pin in front matches the card in front */
- const pins=[...document.querySelectorAll(".pin")].map((el,i)=>({el,i,p:[PJ[i][0],hAt(...PJ[i]),PJ[i][1]],x:0,y:0,l:0,d:0}));
+ const pins=[...document.querySelectorAll(".pin")].map((el,i)=>({el,i,p:[PJ[i][0],hAt(...PJ[i]),PJ[i][1]],x:0,y:0,l:0,d:0,hw:12+el.querySelector("b").textContent.length*4.4}));
  for(const p of pins)p.el.addEventListener("click",()=>{if(p.i==wrap(Math.round(ringAt)))show(p.i);else ringGo(p.i)});
- let zoom=0,ringY=0,fold=0,hdR=0,hdB=0;
- /* the ridge in profile: real heights along the straight lines between the six points */
+ let zoom=0,ringY=0,fold=0,hdR=0,hdB=0,camF=0;
+ /* the trail in profile: real heights along it, stop to stop */
  const prof=document.querySelector(".prof"),pm=prof.querySelector(".pm"),pds=[...prof.querySelectorAll(".pd")],SG=22,hs=[];
- for(let i=0;i<NP-1;i++)for(let k=0;k<SG;k++)hs.push(hAt(mix(PJ[i][0],PJ[i+1][0],k/SG),mix(PJ[i][1],PJ[i+1][1],k/SG)));hs.push(hAt(...PJ[NP-1]));
+ for(let i=0;i<NP-1;i++)for(let k=0;k<SG;k++)hs.push(hAt(...routeAt(mix(RS[i],RS[i+1],k/SG))));hs.push(hAt(...PJ[NP-1]));
  const hmn=Math.min(...hs),hmx=Math.max(...hs),pxx=j=>14+472*j/(hs.length-1),pyy=j=>{const j0=Math.min(hs.length-2,Math.floor(j)),v=mix(hs[j0],hs[j0+1],j-j0);return 9+(1-(v-hmn)/(hmx-hmn))*38};
  prof.querySelector("path").setAttribute("d","M"+hs.map((v,j)=>pxx(j).toFixed(1)+" "+pyy(j).toFixed(1)).join("L"));
  pds.forEach((c,i)=>{c.setAttribute("cx",pxx(i*SG).toFixed(1));c.setAttribute("cy",pyy(i*SG).toFixed(1))});
@@ -513,8 +561,8 @@ async function start(){
    gl.viewport(0,0,Wd,H);gl.clearColor(128/255,128/255,0,1);gl.clear(16384);tr.t.push(t);tr.f.push(b)}
   gl.clearColor(1,1,1,1);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,tr.t[0]);gl.activeTexture(gl.TEXTURE0)};
  const size=()=>{w=cv.clientWidth;h=cv.clientHeight;dpr=Math.min(devicePixelRatio||1,1.6);const Wp=Math.round(w*dpr),Hp=Math.round(h*dpr);if(cv.width!=Wp||cv.height!=Hp){cv.width=Wp;cv.height=Hp}trail();
-  const max=root.scrollHeight-innerHeight;tops=secs.map(s=>Math.min(max,Math.max(0,s.offsetTop+(s.offsetHeight-innerHeight)*(phone()?0:.5))));tops[0]=0;heroB=hero.getBoundingClientRect().bottom+scrollY;edge=0;ringY=ringEl.offsetTop+wsec.offsetTop;if(!phone()){const b=Math.min(.6,Math.max(.26,(ringEl.offsetTop+40-(wsec.offsetHeight-innerHeight)/2)/innerHeight));W[1][6]=.66-b;W[1][2]=Math.min(2.7,Math.max(2,.72/b))}const hd=wsec.querySelector(".t").getBoundingClientRect();hdR=hd.right+26;hdB=hd.bottom+scrollY+34;if(phone()){const b=(hd.top+scrollY-wsec.offsetTop)/innerHeight,d=Math.max(.155,135/innerHeight);hdB=hd.top+scrollY-6;P[1][11]=1-b-.05;P[1][12]=1-b+.09;P[1][6]=.54-2*(d-.155)}if(pos<0)pos=where();wake()};
- const where=()=>{const y=scrollY;let i=0;while(i<tops.length-2&&y>=tops[i+1])i++;return i+c01((y-tops[i])/Math.max(1,tops[i+1]-tops[i]))};
+  const max=root.scrollHeight-innerHeight;tops=secs.map(s=>Math.min(max,Math.max(0,s.offsetTop+(s.offsetHeight-innerHeight)*(phone()?0:.5))));tops[0]=0;tops[1]=Math.min(max,wsec.offsetTop);ends=tops.slice();ends[1]=Math.min(max,tops[1]+Math.max(0,wsec.offsetHeight-innerHeight));heroB=hero.getBoundingClientRect().bottom+scrollY;edge=0;ringY=ringEl.offsetTop;if(!phone()){const b=Math.min(.6,Math.max(.26,(ringEl.offsetTop+40)/innerHeight));W[1][6]=1-2*Math.min(.3,Math.max(.17,132/innerHeight,b*.5));W[1][2]=Math.min(1.9,Math.max(1.4,.5/b))}const he=wsec.querySelector(".t"),hd=he.getBoundingClientRect();hdR=hd.right+26;hdB=he.offsetTop+he.offsetHeight+34;if(phone()){const b=he.offsetTop/innerHeight,d=Math.max(.2,165/innerHeight);hdB=he.offsetTop-6;P[1][11]=1-b-.05;P[1][12]=1-b+.09;P[1][6]=1-2*d}if(pos<0)pos=where();wake()};
+ const where=()=>{const y=scrollY;let i=0;while(i<tops.length-2&&y>=tops[i+1])i++;return i+c01((y-ends[i])/Math.max(1,tops[i+1]-ends[i]))};
  /* rest at each part with words, fly straight through the one without */
  const view=(V,pos)=>{
   const z=V.length-1;if(pos>=z)return V[z].slice();
@@ -528,14 +576,14 @@ async function start(){
  const wake=()=>{act=performance.now();if(!raf)raf=requestAnimationFrame(tick)};
  function paint(v,asp,o){
   const[tx,tz,Dc,yaw,pit,ox,oy,map,mist,az,el,m0,m1,gr,gg,gb,dis]=v;
-  const cp=Math.cos(pit*rad),T=[tx,tall*.42*(1-map),tz],E=[tx+Math.sin(yaw*rad)*cp*Dc,T[1]+Math.sin(pit*rad)*Dc,tz+Math.cos(yaw*rad)*cp*Dc];
+  const cp=Math.cos(pit*rad),T=[tx,(o.ty==null?tall*.42:o.ty)*(1-map),tz],E=[tx+Math.sin(yaw*rad)*cp*Dc,T[1]+Math.sin(pit*rad)*Dc,tz+Math.cos(yaw*rad)*cp*Dc];
   const zf=nrm(sub(E,T)),xr=nrm(crs([0,1,0],zf)),yu=crs(zf,xr),f=1/Math.tan(15*rad),n=.05,fr=9;
   const Vw=[xr[0],yu[0],zf[0],0,xr[1],yu[1],zf[1],0,xr[2],yu[2],zf[2],0,-dot(xr,E),-dot(yu,E),-dot(zf,E),1];
   const Px=[f/asp,0,0,0,0,f,0,0,-ox,-oy,(fr+n)/(n-fr),-1,0,0,2*fr*n/(n-fr),0],M=new Float32Array(16);
   for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let q=0;q<4;q++)s+=Px[q*4+r]*Vw[c*4+q];M[c*4+r]=s}
   const S=nrm([Math.sin(az*rad)*Math.cos(el*rad),Math.sin(el*rad),Math.cos(az*rad)*Math.cos(el*rad)]);
   gl.viewport(0,0,o.W,o.H);gl.useProgram(A.p);let u=A.u;
-  gl.uniformMatrix4fv(u.M,false,M);gl.uniform1i(u.T,0);gl.uniform1i(u.R,1);gl.uniform1f(u.flatn,map);gl.uniform3fv(u.sun,S);gl.uniform3fv(u.eye,E);gl.uniform3f(u.glow,gr,gg,gb);gl.uniform1f(u.map,map);gl.uniform1f(u.mist,mist);gl.uniform1f(u.time,time);gl.uniform1f(u.tall,tall);gl.uniform1f(u.wipe,o.wipe);gl.uniform1f(u.px,o.px);gl.uniform2f(u.mask,m0,m1);gl.uniform2f(u.res,o.W,o.H);gl.uniform1f(u.side,o.side);gl.uniform1f(u.dis,dis);gl.uniform1f(u.topf,o.topf);gl.uniform2f(u.wdir,.94,-.34);gl.uniform3fv(u.spot,o.spot||[0,0,0]);
+  gl.uniformMatrix4fv(u.M,false,M);gl.uniform1i(u.T,0);gl.uniform1i(u.R,1);gl.uniform1f(u.flatn,map);gl.uniform3fv(u.sun,S);gl.uniform3fv(u.eye,E);gl.uniform3f(u.glow,gr,gg,gb);gl.uniform1f(u.map,map);gl.uniform1f(u.mist,mist);gl.uniform1f(u.time,time);gl.uniform1f(u.tall,tall);gl.uniform1f(u.wipe,o.wipe);gl.uniform1f(u.px,o.px);gl.uniform2f(u.mask,m0,m1);gl.uniform2f(u.res,o.W,o.H);gl.uniform1f(u.side,o.side);gl.uniform1f(u.dis,dis);gl.uniform1f(u.topf,o.topf);gl.uniform2f(u.wdir,.94,-.34);gl.uniform3fv(u.spot,o.spot||[0,0,0]);gl.uniform1i(u.L,2);gl.uniform2fv(u.walk,o.walk||[0,0]);
   gl.clear(16640);gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_INT,0);
   if(dis>.001){
    gl.useProgram(D.p);u=D.u;gl.uniformMatrix4fv(u.M,false,M);gl.uniform1i(u.T,0);gl.uniform1f(u.flatn,map);gl.uniform3fv(u.sun,S);gl.uniform3f(u.glow,gr,gg,gb);gl.uniform1f(u.time,time);gl.uniform1f(u.tall,tall);gl.uniform1f(u.ps,o.px*1.9);gl.uniform2f(u.mask,m0,m1);gl.uniform1f(u.side,o.side);gl.uniform1f(u.dis,dis);gl.uniform2f(u.wdir,.94,-.34);
@@ -554,22 +602,22 @@ async function start(){
   let[tx,tz,Dc,yaw,pit,ox,oy,map,mist,az,el,m0,m1,gr,gg,gb,dis]=k;map=c01(map);dis=Math.max(0,dis);mist=Math.max(0,mist);
   if(edge&&m0>0){const e=Math.max(m0,edge-.02);m1+=e-m0;m0=e}const asp=w/h;if(!phone())Dc*=Math.max(1,1.45/asp);
   const up=ease(c01((intro-.45)/.55));map=Math.max(map,1-up);pit=mix(Math.min(86,pit+34),pit,up);mist*=up;
-  /* in Work the camera stands at the peak of the project in front. Between two projects it flies along the ridge,
-     and the hill folds flat into its map on the way and stands up again at the next peak */
-  const wk=c01(1-Math.abs(pos-1)*3),i0=Math.floor(ringAt),ft=ringAt-i0,fs=ft*ft*(3-2*ft),ia=wrap(i0),ib=wrap(i0+1),fx=mix(PJ[ia][0],PJ[ib][0],fs),fz=mix(PJ[ia][1],PJ[ib][1],fs),yw=mix(YW[ia],YW[ib],fs);
-  fold=Math.sin(Math.PI*ft)**2*wk;
-  tx=mix(tx,fx,wk);tz=mix(tz,fz,wk);yaw=mix(yaw,yw,wk);az=mix(az,yw-78,wk);map=Math.max(map,.92*fold);pit+=24*fold;Dc*=1+.18*fold;
+  /* in Work the camera looks at the project in front, which is one stop on the trail. Turning the cards walks the trail
+     to the next stop and turns the whole hill a sixth of the way round, the same way the cards turn */
+  const wk=c01(1.5-Math.abs(pos-1)*3.2),i0=Math.floor(camF),ft=camF-i0,fs=ft*ft*(3-2*ft),ia=wrap(i0),ib=wrap(i0+1),ru=mix(RS[ia],RS[ib],fs),[fx,fz]=routeAt(ru);
+  let yw=Y0+360/NP*camF;yw-=360*Math.round((yw-yaw)/360);fold=Math.sin(Math.PI*ft)**2*wk;
+  tx=mix(tx,fx,wk);tz=mix(tz,fz,wk);yaw=mix(yaw,yw,wk);az=mix(az,yw-78,wk);pit+=5*fold;Dc*=1+.12*fold;
   if(zoom>.001){const q=PJ[zoomI],e=ease(zoom);tx=mix(tx,q[0],e);tz=mix(tz,q[1],e);Dc=mix(Dc,1.05,e);pit=mix(pit,19,e);ox=mix(ox,0,e);oy=mix(oy,-.1,e);mist=mix(mist,.45,e);map*=1-e;dis*=1-e;m0=mix(m0,-.9,e);m1=mix(m1,-.8,e)}
   yaw+=sx*3-spin;az+=sx*58;el=Math.max(9,el-sy*11);
   const wipe=intro>=1?2:intro/.45*1.3;
-  const M=paint([tx,tz,Dc,yaw,pit,ox,oy,map,mist,az,el,m0,m1,gr,gg,gb,dis],asp,{W:cv.width,H:cv.height,wipe,topf:1,px:dpr*.9,side:phone()?1:0,spot:[fx,fz,wk*(1-fold)*(1-zoom*.6)]});
+  const M=paint([tx,tz,Dc,yaw,pit,ox,oy,map,mist,az,el,m0,m1,gr,gg,gb,dis],asp,{W:cv.width,H:cv.height,wipe,topf:1,px:dpr*.9,side:phone()?1:0,spot:[fx,fz,wk*(1-zoom*.6)],walk:[ru,wk*(1-zoom*.5)],ty:mix(tall*.42,mix(pins[ia].p[1],pins[ib].p[1],fs),wk)});
   hero.style.opacity=note.style.opacity=(1-c01((pos-.16)/.2)).toFixed(3);
   for(const l of labels){const[a,b,c]=l.p,y=b*(1-map),q=[0,1,3].map(r=>M[r]*a+M[4+r]*y+M[8+r]*c+M[12+r]);l.x=Math.round((q[0]/q[2]*.5+.5)*w);l.y=Math.round((.5-q[1]/q[2]*.5)*h);l.el.style.transform=`translate(${l.x}px,${l.y}px)`;l.el.classList.toggle("on",intro>=.9&&l.on.some(s=>Math.abs(pos-s)<.24)&&!(pos<.5&&l.y-74<heroB-scrollY))}
   root.classList.toggle("pins",intro>=.9&&wk>.72&&zoom<.25);
-  if(wk>.3){const ci=wrap(Math.round(ringAt)),ph=phone();
+  if(wk>.3){const ci=wrap(Math.round(ringAt)),ph=phone(),y0=scrollY,ht=y0<tops[1]?tops[1]-y0:y0>ends[1]?ends[1]-y0:0;
    for(const p of pins){const[a,b,c]=p.p,y=b*(1-map),q=[0,1,3].map(r=>M[r]*a+M[4+r]*y+M[8+r]*c+M[12+r]);p.x=Math.round((q[0]/q[2]*.5+.5)*w);p.y=Math.round((.5-q[1]/q[2]*.5)*h)}
-   let px=-1e9,hi=false;
-   for(const p of pins.slice().sort((a,b)=>a.x-b.x)){hi=!ph&&p.x-px<168&&!hi;px=p.x;const l=hi?(h<720?50:74):30;if(p.l!=l){p.l=l;p.el.style.setProperty("--l",l+"px")}const dx=Math.round(Math.min(w-80,Math.max(80,p.x))-p.x);if(p.d!=dx){p.d=dx;p.el.style.setProperty("--dx",dx+"px")}p.el.style.transform=`translate(${p.x}px,${p.y}px)`;p.el.classList.toggle("cur",p.i==ci);p.el.classList.toggle("off",p.x<24||p.x>w-24||p.y<70||!ph&&(p.y>ringY-scrollY+36||p.x<hdR&&p.y<hdB-scrollY)||ph&&p.y>hdB-scrollY)}mark()}
+   const bxs=[],ov=b=>bxs.some(o=>b[2]>o[0]&&b[0]<o[2]&&b[3]>o[1]&&b[1]<o[3]),bx=(p,l,c)=>{const cx=Math.min(w-80,Math.max(80,p.x)),bt=p.y-l-5,hw=c?88:p.hw;return[cx-hw,bt-(c?52:28),cx+hw,bt]};
+   for(const p of pins.slice().sort((a,b)=>(b.i==ci)-(a.i==ci)||a.x-b.x)){const c=p.i==ci;let l=30,b=bx(p,l,c),bare=false;if(!c&&!ph&&ov(b)){l=h<720?50:74;b=bx(p,l,c);if(ov(b)){bare=true;l=30}}if(!bare&&(c||!ph))bxs.push(b);if(p.l!=l){p.l=l;p.el.style.setProperty("--l",l+"px")}const dx=Math.round(Math.min(w-80,Math.max(80,p.x))-p.x);if(p.d!=dx){p.d=dx;p.el.style.setProperty("--dx",dx+"px")}p.el.style.transform=`translate(${p.x}px,${p.y}px)`;p.el.classList.toggle("cur",c);p.el.classList.toggle("bare",bare);p.el.classList.toggle("off",p.x<24||p.x>w-24||(bare||ph&&!c?p.y<64:b[1]<36)||!ph&&(p.y>ringY+ht+36||b[0]<hdR&&(bare?p.y:b[1])<hdB+ht)||ph&&p.y>hdB+ht)}mark()}
   if(B&&!B.done){const b=ease(c01((intro-.36)/.2));B.terrain(intro<.36?wipe*w:mix(w+24,labels[0].x,b),intro<.36?h*(.62+.045*Math.sin(intro*58)):mix(h*.62,labels[0].y,b),intro>.01&&intro<.97)}
  }
  function tick(now){
@@ -579,8 +627,9 @@ async function start(){
   if(intro<1)intro=Math.min(1,intro+dt/4.8);
   if(r){spin=spinV=0}else if(!(grab&&grab.drag)){spinV+=(-5*Math.sin(spin*rad)/rad-1.5*spinV)*dt;spin+=spinV*dt;if(Math.abs(spinV)<.06&&Math.abs(Math.sin(spin*rad))<.0006&&Math.cos(spin*rad)>0)spin=spinV=0}
   const zt=openAt>=0?1:0;zoom=r?zt:zoom+(zt-zoom)*(1-Math.exp(-dt*4.5));if(Math.abs(zt-zoom)<.002)zoom=zt;
+  camF=r?ringAt:camF+(ringAt-camF)*(1-Math.exp(-dt*3.6));if(Math.abs(ringAt-camF)<.002)camF=ringAt;
   const idle=(now-act)/1000,go=r?0:c01((6-idle)/2);time+=dt*go;wet(dt);draw();
-  if(zoom!=zt||go>0||intro<1||Math.abs(goal-pos)>.0005&&!r||spin||spinV||grab)raf=requestAnimationFrame(tick);else last=0;
+  if(zoom!=zt||camF!=ringAt||go>0||intro<1||Math.abs(goal-pos)>.0005&&!r||spin||spinV||grab)raf=requestAnimationFrame(tick);else last=0;
  }
  const to=(x,y)=>{if(!ptr.has||Math.hypot(x-ptr.x,y-ptr.y)>.4*w){ptr.px=x;ptr.py=y;ptr.has=true}ptr.x=x;ptr.y=y;ptr.moved=true};
  addEventListener("scroll",wake,{passive:true});addEventListener("resize",size);
@@ -602,7 +651,7 @@ async function start(){
  onRing=onOpen=wake;
  endIntro=()=>{intro=1;wake()};
  begin();draw();
- window.__land={get pos(){return pos},get intro(){return intro},get spin(){return spin},get zoom(){return zoom},get ring(){return ringAt},get fold(){return fold},set:(f,h)=>ringSet(f,h)};
+ window.__land={get pos(){return pos},get intro(){return intro},get spin(){return spin},get zoom(){return zoom},get ring(){return ringAt},get fold(){return fold},get cam(){return camF},set:(f,h)=>ringSet(f,h)};
 }
 start().catch(e=>{console.error(e);fail()});
 </script>
